@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GenAI in Research Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: white page, navy header bar, one column of numbered workshop sections, color only for accents and small UI */
+:root{
+  --bg:#ffffff;--surface:#f4f6fa;--ink:#16213a;--muted:#5a6478;--line:#dce2ec;
+  --header:#13365c;--header-ink:#ffffff;--accent:#0d8a8c;--accent-soft:#e3f4f4;
+  --blue:#2f6fde;--blue-soft:#e8effc;--orange:#d07a1c;--orange-soft:#fcf1e4;--purple:#8a4fbf;
+  --good:#1e8a4c;--good-soft:#e3f3e9;--bad:#c93a3a;--bad-soft:#fbe8e8;--warn:#b7791f;--warn-soft:#fdf3e1;
+  --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --radius:10px;color-scheme:light;
+}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.topbar{background:var(--header);color:var(--header-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:22px}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topbar .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.course{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;opacity:.85}
+.topbar h1{font-size:clamp(26px,4.4vw,40px);margin-top:10px}
+.topbar .sub{margin-top:8px;opacity:.9;max-width:64ch}
+.present-btn{background:#fff;color:var(--header);border:0;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;min-height:40px}
+.goals{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.goals span{font-size:13px;background:rgba(255,255,255,.13);border-radius:999px;padding:4px 12px}
+main{padding-block:8px 64px}
+.slide{padding-block:34px;border-bottom:1px solid var(--line)}
+.slide:last-child{border-bottom:0}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-num{font-family:var(--f-mono);font-size:13px;color:var(--accent);font-weight:600}
+.sec-head h2{font-size:clamp(22px,3vw,28px)}
+.time{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tag{font-family:var(--f-mono);font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--orange-soft);color:#8a4d0c;white-space:nowrap}
+.lead{color:var(--muted);max-width:70ch;margin-bottom:18px}
+.prose{max-width:70ch}
+.prose p+p{margin-top:10px}
+.prose ul,.prose ol{padding-left:22px;margin:10px 0 0}
+.prose li+li{margin-top:6px}
+.panel{background:var(--surface);border-radius:var(--radius);padding:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;font-size:14px;font-weight:500;min-height:40px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:14px;color:var(--muted)}
+.status{font-size:15px;margin-top:10px;min-height:1.6em;max-width:72ch}
+.hands{margin-top:18px;border:1.5px dashed var(--accent);border-radius:var(--radius);padding:14px 16px;background:#fff}
+.hands h3{font-size:16px;color:var(--accent);margin-bottom:6px}
+.hands ol{margin:6px 0 0;padding-left:22px}
+.prompt{position:relative;font-family:var(--f-mono);font-size:13.5px;line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.prompt[dir=rtl]{font-family:var(--f-body);font-size:16px}
+.copy{position:absolute;top:6px;right:6px;font-family:var(--f-body);font-size:12px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 10px;min-height:28px}
+.prompt[dir=rtl] .copy{right:auto;left:6px}
+.watch{margin-top:14px;border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px;max-width:72ch}
+.watch b{color:#7a4f0d}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font-weight:600;font-size:14px;min-height:38px}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.poll{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.poll button{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:12px 14px;font-size:15px}
+.poll button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:12.5px;color:var(--muted);font-weight:600;background:var(--surface)}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+.field{display:grid;gap:4px;font-size:14px}
+.field span{font-weight:600}
+input[type=text],select,textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:70px;resize:vertical}
+input[type=range]{accent-color:var(--accent);width:100%}
+.sliders{display:grid;gap:10px}
+.sliders label{display:grid;grid-template-columns:minmax(150px,auto) 1fr 70px;align-items:center;gap:10px;font-size:14px}
+.sliders .v{font-family:var(--f-mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.big{font-family:var(--f-display);font-size:clamp(30px,5vw,44px);font-weight:600;color:var(--accent);line-height:1.1}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.stat .k{font-size:13px;color:var(--muted)}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(90px,140px) 1fr 52px;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:16px;border-radius:4px;background:var(--blue);transition:width .25s}
+.bar .n{font-family:var(--f-mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fc{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.fc .q{font-weight:600}
+.fc .pick{display:flex;gap:6px;flex-wrap:wrap}
+.fc .pick button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;font-size:13px;font-weight:600;min-height:32px}
+.fc.right{border-color:var(--good)}
+.fc.wrong{border-color:var(--bad)}
+.fc .fb{font-size:14px;color:var(--muted)}
+.fb b.ok{color:var(--good)}.fb b.no{color:var(--bad)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.stage{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:var(--radius);padding:10px 12px}
+.stage .k{font-family:var(--f-mono);font-size:11px;color:var(--muted);font-weight:600}
+.stage .n{font-weight:600;display:block;margin-top:2px}
+.stage[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent);background:var(--accent-soft)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 12px}
+.flow .arrow{color:var(--muted);font-family:var(--f-mono)}
+.eqbox{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+.eqbox h3{font-size:16px;margin-bottom:4px}
+.eqbox .kicker{font-size:12px;color:var(--accent);font-weight:600}
+.eqmain{font-family:var(--f-mono);font-size:clamp(15px,2.4vw,20px);text-align:center;padding:12px 4px 14px;overflow-x:auto;white-space:nowrap}
+.term{border-bottom:3px solid var(--tc);padding:0 3px;border-radius:3px;cursor:pointer;transition:background .15s}
+.t1{--tc:#2f6fde}.t2{--tc:#d07a1c}.t3{--tc:#0d8a8c}.t4{--tc:#8a4fbf}.t5{--tc:#c93a3a}
+.legend{display:grid;gap:4px;font-size:15px}
+.legend .lrow{display:grid;grid-template-columns:minmax(70px,auto) 1fr;gap:12px;align-items:baseline;padding:4px 6px;border-radius:6px;transition:background .15s}
+.legend .sym{font-family:var(--f-mono);font-weight:600;border-bottom:3px solid var(--tc);justify-self:start;padding:0 3px}
+.term.hl,.legend .lrow.hl{background:#eef1f7}
+.worked{margin-top:10px;background:var(--surface);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.worked b.h{font-size:13px;color:var(--muted)}
+.worked .calc{font-family:var(--f-mono);font-size:13.5px;margin-top:4px;overflow-x:auto}
+.tryit{font-family:var(--f-display);font-size:18px;margin:22px 0 10px}
+.ptext{font-family:var(--f-mono);font-size:14px;line-height:1.7;background:var(--surface);border-radius:8px;padding:12px 14px}
+.quiz{display:grid;gap:16px}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.qcard .qn{font-family:var(--f-mono);font-size:12px;color:var(--accent);font-weight:600}
+.qcard .qt{font-weight:600;margin:4px 0 12px;max-width:72ch}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font-size:15px;width:100%}
+.opt .l{font-family:var(--f-mono);font-weight:600;min-width:1.2em}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.incorrect{border-color:var(--bad);background:var(--bad-soft)}
+.explain{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;font-size:15px}
+.explain .ansline{font-weight:600;color:var(--good);margin-bottom:6px}
+.explain ol{margin:6px 0 0;padding-left:22px}
+.take{display:grid;gap:8px;padding:0;margin:0;list-style:none;max-width:72ch}
+.take li{padding-left:22px;position:relative}
+.take li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.navlinks{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.navlinks a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14px}
+.pnav{position:fixed;left:0;right:0;bottom:0;background:var(--header);color:#fff;display:none;justify-content:center;align-items:center;gap:14px;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:20}
+.pnav button{background:#fff;color:var(--header);border:0;border-radius:999px;padding:6px 16px;font-weight:600;min-height:36px}
+.pnav span{font-family:var(--f-mono);font-size:14px}
+body.presenting{font-size:19px}
+body.presenting .slide:not(.current){display:none}
+body.presenting .slide{border-bottom:0;min-height:calc(100vh - 220px)}
+body.presenting main{padding-bottom:90px}
+body.presenting .pnav{display:flex}
+body.presenting .topbar .sub,body.presenting .goals{display:none}
+.say{font-size:18px;max-width:62ch;margin-bottom:16px}
+.pts{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px;max-width:62ch}
+.pts li{font-size:19px;font-weight:500;line-height:1.4;padding-left:24px;position:relative}
+.pts li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:2px;background:var(--accent)}
+.tb-btns{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:720px){
+  .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .time{margin-left:0}
+  .sliders label{grid-template-columns:1fr 64px}
+  .sliders label>span:first-child{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.view{display:none}.view.on{display:block}
+.sitenav{background:#fff;border-bottom:1px solid var(--line);z-index:15}
+.sitenav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:thin}
+.sitenav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;border-radius:999px;padding:6px 12px;border:1px solid transparent}
+.sitenav a[aria-current="page"]{background:var(--accent-soft);border-color:var(--accent);color:#0a6b6d}
+.sitenav .brk{flex:none;font-size:13px;color:var(--muted);align-self:center;padding:0 4px}
+@media (min-width:900px){.sitenav{position:sticky;top:0}}
+body.presenting .sitenav{display:none}
+details summary{cursor:pointer;min-height:32px}
+</style></head><body>
+<nav class="sitenav" aria-label="Workshop sections"><div class="wrap"><a href="#start">Home</a><a href="#section-1">1 Introduction</a><a href="#section-2">2 Lifecycle</a><a href="#section-3">3 Prompting</a><span class="brk">Break</span><a href="#section-4">4 Automating</a><a href="#section-5">5 Ethics</a><a href="#section-6">6 Tools</a><a href="#handout">Handout</a></div></nav>
+<div class="view" id="v-start" data-hash="start" data-title="Generative AI in Scientific Research: Workshop">
+<header class="topbar"><div class="wrap">
+<div class="row"><span class="course">Workshop · Generative AI in Scientific Research</span><span class="tb-btns"><button class="present-btn" id="start-presentBtn" type="button">Present</button></span></div>
+<h1>Generative AI in scientific research</h1>
+<p class="sub">A hands-on workshop with two hours of content and a 30-minute break, for researchers, faculty members and graduate students. Introductory level, no technical background required.</p>
+<div class="goals"><span>2 hours plus a break</span><span>Six interactive sections</span><span>Free accounts are enough</span></div>
+</div></header>
+<main class="wrap">
+<section class="slide" id="start-welcome">
+<div class="sec-head"><span class="sec-num">01</span><h2>Welcome</h2><span class="time">Overview</span></div>
+<ul class="pts"><li>Two hours of content plus a 30-minute break</li><li>Six sections, hands-on in every one</li><li>Claude and ChatGPT, free accounts are enough</li></ul>
+<div class="card" style="max-width:62ch"><p><b>One rule for the whole workshop</b></p><p style="margin-top:6px;font-size:18px">The tool drafts. You decide, verify and take responsibility.</p></div>
+</section>
+<section class="slide" id="start-schedule">
+<div class="sec-head"><span class="sec-num">02</span><h2>How the session runs</h2><span class="time">2.5 hours</span></div>
+
+<div class="tblwrap"><table class="tbl" id="start-sched">
+<thead><tr><th class="num">Time</th><th>Section</th><th>Hands-on</th></tr></thead>
+<tbody>
+<tr><td class="num">0:00 to 0:15</td><td><a href="#section-1">1. Introduction to generative AI</a></td><td>Fact or myth, one question in two assistants</td></tr>
+<tr><td class="num">0:15 to 0:40</td><td><a href="#section-2">2. Applications across the research lifecycle</a></td><td>Research question, references, design, data, editing</td></tr>
+<tr><td class="num">0:40 to 1:00</td><td><a href="#section-3">3. Effective prompting and demonstrations</a></td><td>Build and refine your own prompt, work in Arabic</td></tr>
+<tr><td class="num">1:00 to 1:30</td><td><b>Break</b></td><td>30 minutes</td></tr>
+<tr><td class="num">1:30 to 1:50</td><td><a href="#section-4">4. Streamlining and automating research tasks</a></td><td>Abstracts into a table, a project with instructions</td></tr>
+<tr><td class="num">1:50 to 2:10</td><td><a href="#section-5">5. Ethical use, academic integrity and best practices</a></td><td>Privacy settings, journal AI rules, your disclosure</td></tr>
+<tr><td class="num">2:10 to 2:30</td><td><a href="#section-6">6. Integrating GenAI with research and productivity tools</a></td><td>Clean and chart data, outline slides</td></tr>
+</tbody></table></div>
+</section>
+<section class="slide" id="start-ready">
+<div class="sec-head"><span class="sec-num">03</span><h2>Before we start</h2><span class="time">Overview</span></div>
+<ul class="pts"><li>Sign in to Claude and ChatGPT</li><li>Save survey.csv from the Handout page</li><li>Have one paragraph of your own writing ready</li></ul>
+<div class="navlinks"><a href="#handout">Open the Handout page</a></div>
+</section>
+
+<div class="navlinks"><a href="#section-1">Start with Section 1</a></div>
+</main>
+<nav class="pnav" aria-label="Presentation controls"><button id="start-pPrev" type="button">Previous</button><span id="start-pCount">1</span><button id="start-pNext" type="button">Next</button><button id="start-pExit" type="button">Exit</button></nav>
+</div><div class="view" id="v-s1" data-hash="section-1" data-title="Section 1: Introduction to Generative AI">
+<header class="topbar"><div class="wrap">
+<div class="row"><span class="course">Workshop · Generative AI in Scientific Research · Section 1 of 6</span><span class="tb-btns"><button class="present-btn" id="s1-presentBtn" type="button">Present</button></span></div>
+<h1>Introduction to generative AI in scientific research</h1>
+<p class="sub">What large language models are, how they differ from search engines, and what they can and cannot do. This section sets one rule for the whole workshop: the tool drafts, you decide and verify.</p>
+<div class="goals"><span>15 minutes</span><span>Explain how an LLM produces an answer</span><span>Choose between search and an AI assistant</span></div>
+</div></header>
+<main class="wrap">
+<section class="slide" id="s1-hook">
+<div class="sec-head"><span class="sec-num">01</span><h2>Search engine or AI assistant?</h2><span class="time">2 min</span></div>
+<p class="say">A colleague got a precise diabetes figure for Kuwait from ChatGPT and plans to cite it. What should they do?</p>
+<div class="poll" id="s1-poll">
+<button type="button" data-v="0" aria-pressed="false"><b>A.</b> Fine, a precise number means the model looked it up</button>
+<button type="button" data-v="1" aria-pressed="false"><b>B.</b> Fine, as long as ChatGPT is cited as the source</button>
+<button type="button" data-v="2" aria-pressed="false"><b>C.</b> Find the figure in the original source, such as the official report, and cite that</button>
+<button type="button" data-v="3" aria-pressed="false"><b>D.</b> Avoid AI tools for anything involving numbers</button>
+</div>
+<p class="status" id="s1-pollMsg"></p>
+</section>
+<section class="slide" id="s1-llm">
+<div class="sec-head"><span class="sec-num">02</span><h2>What a large language model actually does</h2><span class="time">4 min</span></div>
+<ul class="pts"><li>Trained on huge amounts of text to predict the next word</li><li>Claude and ChatGPT add tools: web search, files, code</li><li>No tool used means no lookup, only learned patterns</li></ul>
+<p class="note">Fill in: "Participants in the study reported higher levels of ___". Move the temperature, then sample.</p>
+<div class="card" style="margin-top:10px">
+<div class="sliders"><label for="s1-tT"><span>Temperature</span><input type="range" id="s1-tT" min="0.2" max="2.5" step="0.1" value="1"><span class="v" id="s1-tV"></span></label></div>
+<div class="bars" id="s1-tBars" style="margin-top:14px"></div>
+<div class="btnrow" style="margin-top:12px"><button class="btn primary" type="button" id="s1-tSample">Sample 10 next words</button></div>
+<p class="status" id="s1-tOut"></p>
+</div>
+</section>
+<section class="slide" id="s1-search">
+<div class="sec-head"><span class="sec-num">03</span><h2>AI assistants and search engines are different tools</h2><span class="time">2 min</span></div>
+
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th></th><th>Search engine or library database</th><th>AI assistant (Claude, ChatGPT)</th></tr></thead>
+<tbody>
+<tr><td><b>What you get</b></td><td>A list of documents to open</td><td>A written answer, draft, table or analysis</td></tr>
+<tr><td><b>Where it comes from</b></td><td>Pages and records that exist</td><td>Learned patterns, plus web search or your files when those tools are on</td></tr>
+<tr><td><b>Same question twice</b></td><td>Mostly the same results</td><td>Can give a different answer each time</td></tr>
+<tr><td><b>Best for</b></td><td>Finding a specific paper, law, dataset or official figure</td><td>Explaining, summarizing, drafting, reshaping and analyzing</td></tr>
+<tr><td><b>Your job</b></td><td>Judge which sources are good</td><td>Check every claim, number and reference against a real source</td></tr>
+</tbody></table></div>
+<div class="watch"><b>Rule of thumb:</b> search finds the source. The assistant works with it.</div>
+</section>
+<section class="slide" id="s1-myths">
+<div class="sec-head"><span class="sec-num">04</span><h2>Capabilities, limitations and common misconceptions</h2><span class="time">3 min</span></div>
+<p class="say">Fact or myth?</p>
+<div class="flip" id="s1-myths"></div>
+</section>
+<section class="slide" id="s1-try">
+<div class="sec-head"><span class="sec-num">05</span><h2>First try: same question, two assistants</h2><span class="tag">Hands-on</span><span class="time">3 min</span></div>
+<p class="say">Same prompt, two assistants. Compare.</p>
+<div class="hands"><h3>Hands-on (3 min)</h3><ol>
+<li>Open Claude and ChatGPT side by side and paste the prompt below into both.</li>
+<li>Run it a second time in one of them. Is the answer the same?</li>
+<li>Compare: which answer is clearer, which admits what it does not know, and which would you check first?</li></ol>
+<div class="prompt">In plain language, explain what my research field (replace with yours) is currently debating. Give 3 open questions, and for each one say how confident you are and what I should read to check it. Do not give references you are not sure exist.</div></div>
+</section>
+<section class="slide" id="s1-check">
+<div class="sec-head"><span class="sec-num">06</span><h2>Check your understanding</h2><span class="time">1 min</span></div>
+
+<div class="quiz" id="s1-quiz"></div>
+<h3 style="margin-top:26px;font-size:18px">Takeaways</h3>
+<ul class="take" style="margin-top:10px">
+<li>An LLM predicts likely text. Fluent is not the same as correct.</li>
+<li>Answers vary between runs because words are picked partly by chance.</li>
+<li>Search finds sources. The assistant works with them.</li>
+</ul>
+</section>
+
+<div class="navlinks"><a href="#start">Workshop home</a><a href="#section-2">Next: 2. Applications across the research lifecycle</a></div>
+</main>
+<nav class="pnav" aria-label="Presentation controls"><button id="s1-pPrev" type="button">Previous</button><span id="s1-pCount">1</span><button id="s1-pNext" type="button">Next</button><button id="s1-pExit" type="button">Exit</button></nav>
+</div><div class="view" id="v-s2" data-hash="section-2" data-title="Section 2: Applications Across the Research Lifecycle">
+<header class="topbar"><div class="wrap">
+<div class="row"><span class="course">Workshop · Generative AI in Scientific Research · Section 2 of 6</span><span class="tb-btns"><button class="present-btn" id="s2-presentBtn" type="button">Present</button></span></div>
+<h1>Applications across the research lifecycle</h1>
+<p class="sub">From the first idea to the final paper: where generative AI helps at each stage, with hands-on practice shaping a research question and checking references, and examples from health, social science, Sharia and law, and education.</p>
+<div class="goals"><span>25 minutes</span><span>Use AI at each research stage</span><span>Check references and data before trusting them</span></div>
+</div></header>
+<main class="wrap">
+<section class="slide" id="s2-map">
+<div class="sec-head"><span class="sec-num">01</span><h2>Where AI fits in the research lifecycle</h2><span class="time">2 min</span></div>
+<p class="say">Click a stage.</p>
+<div class="stages" id="s2-stages"></div>
+<div class="card" id="s2-stageView"></div>
+</section>
+<section class="slide" id="s2-idea">
+<div class="sec-head"><span class="sec-num">02</span><h2>Ideation and research questions</h2><span class="tag">Hands-on</span><span class="time">5 min</span></div>
+<ul class="pts"><li>Widen the idea, then narrow it</li><li>AI suggestions are leads, not proven gaps</li><li>The final question must be yours</li></ul>
+<div class="card">
+<div class="tabs" id="s2-fieldTabs"></div>
+<div class="grid2">
+<label class="field"><span>Population</span><input type="text" id="s2-qPop"></label>
+<label class="field"><span>What you want to study</span><input type="text" id="s2-qIssue"></label>
+<label class="field"><span>Setting</span><input type="text" id="s2-qSet"></label>
+<label class="field"><span>Factor to compare or relate</span><input type="text" id="s2-qFac"></label>
+</div>
+<div class="tabs" id="s2-designTabs" style="margin-top:12px"></div>
+<p style="margin-top:6px"><b>Your research question</b></p>
+<p class="ptext" id="s2-qOut"></p>
+<p style="margin-top:12px"><b>Prompt to critique it</b></p>
+<div class="prompt" id="s2-qPrompt"></div>
+</div>
+<div class="hands"><h3>Hands-on (4 min)</h3><ol>
+<li>Pick your own field and fill in the boxes with your own topic.</li>
+<li>Copy the prompt into Claude or ChatGPT.</li>
+<li>Rewrite the question in your own words based on the critique.</li></ol></div>
+</section>
+<section class="slide" id="s2-lit">
+<div class="sec-head"><span class="sec-num">03</span><h2>Literature discovery, review and synthesis</h2><span class="tag">Hands-on</span><span class="time">6 min</span></div>
+
+<div class="grid2">
+<ul class="pts"><li><b>Find:</b> web search and deep research give cited answers</li><li><b>Read:</b> ask for method, findings and limits, with page numbers</li><li><b>Synthesize:</b> compare several papers in one table</li></ul>
+<div class="grid2" style="align-content:start">
+<div class="stat"><div class="big">55%</div><div class="k">of references from GPT-3.5 were fabricated</div></div>
+<div class="stat"><div class="big">18%</div><div class="k">of references from GPT-4 were fabricated</div></div>
+<p class="note" style="grid-column:1/-1">Walters and Wilder (2023), Scientific Reports 13, 14045.</p></div>
+</div>
+<p class="tryit">Citation detective</p>
+<p class="note">Two of these four references describe a real paper. What would a check show?</p>
+<div class="flip" id="s2-cites" style="margin-top:10px"></div>
+<div class="hands"><h3>Hands-on (3 min)</h3><ol>
+<li>With web search off, ask for references on your own topic with the prompt below.</li>
+<li>Check two of them: search the exact title in Google Scholar and paste the DOI into doi.org.</li>
+<li>Turn web search on, ask again, and compare.</li></ol>
+<div class="prompt">Give me 5 peer-reviewed journal articles, with full APA references and DOIs, on [your topic]. For each one, add one sentence on its main finding.</div></div>
+</section>
+<section class="slide" id="s2-method">
+<div class="sec-head"><span class="sec-num">04</span><h2>Research methodology and experimental design</h2><span class="tag">Hands-on</span><span class="time">4 min</span></div>
+<p class="say">Be the reviewer first. Click every statement with a problem.</p>
+<div class="card"><p style="margin-bottom:8px"><b>Proposed study:</b> Does using AI tools improve students' grades?</p>
+<div class="poll" id="s2-design"></div>
+<div class="btnrow" style="margin-top:12px"><button class="btn primary" type="button" id="s2-dCheck">Show the review</button></div>
+<p class="status" id="s2-dOut"></p></div>
+<div class="hands"><h3>Hands-on (2 min)</h3><ol>
+<li>Write three or four lines describing a study you are planning.</li>
+<li>Run the prompt below and compare its review with your own.</li></ol><div class="prompt">Act as a strict methods reviewer. Here is my study design: [paste]. List the threats to validity (sampling, measurement, causal claims, ethics and data protection), rank them by how serious they are, and suggest one fix for each.</div></div>
+</section>
+<section class="slide" id="s2-data">
+<div class="sec-head"><span class="sec-num">05</span><h2>Data analysis, visualization and interpretation</h2><span class="tag">Hands-on</span><span class="time">4 min</span></div>
+<ul class="pts"><li>Both tools can analyze a file and draw charts</li><li>Always ask them to inspect the data first</li><li>One odd value can pull the mean. The median barely moves</li></ul>
+<div class="card">
+<div class="btnrow"><label style="display:flex;gap:8px;align-items:center;font-size:15px"><input type="checkbox" id="s2-keepOut" checked style="width:20px;height:20px"> Keep student 19, who reported 90 study hours a week</label></div>
+<div class="grid3" style="margin-top:12px" id="s2-dStats"></div>
+<p class="note" style="margin-top:10px">Study hours by college (mean)</p>
+<div class="bars" id="s2-dBars" style="margin-top:6px"></div>
+<p class="status" id="s2-dMsg"></p></div>
+<div class="hands"><h3>Hands-on (2 min)</h3><ol>
+<li>Upload survey.csv (from the Handout page) to Claude or ChatGPT with the first prompt.</li>
+<li>Did it find student 13's missing value and student 19's 90 hours?</li>
+<li>Then ask for a chart and a plain-language interpretation with the second prompt.</li></ol><div class="prompt">Here is my survey data. Before any analysis, describe each column and list missing values, impossible values and outliers. Then ask me how to handle each one before you continue.</div><div class="prompt">Make a bar chart of mean study hours by college, with and without student 19. Then explain in plain words what the chart shows and what it cannot show. Do not claim any cause.</div></div>
+</section>
+<section class="slide" id="s2-write">
+<div class="sec-head"><span class="sec-num">06</span><h2>Scientific writing, editing and communication</h2><span class="time">3 min</span></div>
+<ul class="pts"><li>Ask for edits with a reason for each</li><li>Edits can add claims or citations you never made</li><li>Keep or reject each change</li></ul>
+<div class="flip" id="s2-edits"></div>
+<div class="prompt">Edit this paragraph for clarity and grammar. Keep my voice and meaning, and do not add new facts, numbers or citations. Show the edited version, then list each change and why you made it.</div>
+<div class="hands"><h3>Hands-on (1 min)</h3><ol><li>Run the prompt on the paragraph of your own writing you brought, and reject at least one change you disagree with.</li></ol></div>
+<div class="watch"><b>Kuwait University policy:</b> AI text submitted as your own, even paraphrased, is not acceptable.</div>
+</section>
+<section class="slide" id="s2-check">
+<div class="sec-head"><span class="sec-num">07</span><h2>Check your understanding</h2><span class="time">1 min</span></div>
+
+<div class="quiz" id="s2-quiz"></div>
+<h3 style="margin-top:26px;font-size:18px">Takeaways</h3>
+<ul class="take" style="margin-top:10px">
+<li>AI helps at every stage, from shaping a question to polishing a paper.</li>
+<li>Treat every reference as unverified until you open the source.</li>
+<li>Ask the tool to inspect data first, and check one number yourself.</li>
+<li>Read every edit. You are responsible for every sentence.</li>
+</ul>
+</section>
+
+<div class="navlinks"><a href="#start">Workshop home</a><a href="#section-1">Previous: 1. Introduction to generative AI</a><a href="#section-3">Next: 3. Effective prompting</a></div>
+</main>
+<nav class="pnav" aria-label="Presentation controls"><button id="s2-pPrev" type="button">Previous</button><span id="s2-pCount">1</span><button id="s2-pNext" type="button">Next</button><button id="s2-pExit" type="button">Exit</button></nav>
+</div><div class="view" id="v-s3" data-hash="section-3" data-title="Section 3: Effective Prompting">
+<header class="topbar"><div class="wrap">
+<div class="row"><span class="course">Workshop · Generative AI in Scientific Research · Section 3 of 6</span><span class="tb-btns"><button class="present-btn" id="s3-presentBtn" type="button">Present</button></span></div>
+<h1>Effective prompting and practical demonstrations</h1>
+<p class="sub">The principles of a clear prompt, a builder to write your own, live demonstrations across four fields, and a method for evaluating and refining what comes back.</p>
+<div class="goals"><span>20 minutes</span><span>Write prompts with all five parts</span><span>Evaluate and refine an answer</span></div>
+</div></header>
+<main class="wrap">
+<section class="slide" id="s3-anatomy">
+<div class="sec-head"><span class="sec-num">01</span><h2>The anatomy of a good prompt</h2><span class="time">3 min</span></div>
+<p class="say">Five parts. Tap a part to see it in the example.</p>
+<div class="eqbox"><span class="kicker">A prompt in five parts</span><h3>Prompt = who you are + context + task + format + limits</h3>
+<div class="ptext" style="font-family:var(--f-body);font-size:15.5px;line-height:1.8">
+<span class="term t1" data-t="who">I am a master's student in public health at Kuwait University.</span>
+<span class="term t2" data-t="ctx">I am writing the background section of my thesis on medication adherence among adults with type 2 diabetes. My supervisor wants it understandable to readers outside medicine.</span>
+<span class="term t3" data-t="task">Explain the main reasons patients do not take their medication as prescribed.</span>
+<span class="term t4" data-t="fmt">Give me a table with the reason, a one-sentence explanation and an example, then a 150-word summary paragraph.</span>
+<span class="term t5" data-t="lim">Do not include references. Tell me where you are unsure, and ask me a question if something is missing.</span>
+</div>
+<div class="legend" style="margin-top:12px">
+<div class="lrow t1" data-t="who"><span class="sym">Who you are</span><span>Your role and level</span></div>
+<div class="lrow t2" data-t="ctx"><span class="sym">Context</span><span>What the work is for and who reads it</span></div>
+<div class="lrow t3" data-t="task"><span class="sym">Task</span><span>One clear verb: explain, compare, critique</span></div>
+<div class="lrow t4" data-t="fmt"><span class="sym">Format</span><span>The shape: table, bullets, word count</span></div>
+<div class="lrow t5" data-t="lim"><span class="sym">Limits</span><span>No invented references, flag doubts, ask first</span></div>
+</div></div>
+</section>
+<section class="slide" id="s3-builder">
+<div class="sec-head"><span class="sec-num">02</span><h2>Build your own prompt</h2><span class="tag">Hands-on</span><span class="time">5 min</span></div>
+<p class="say">Pick a template, then make it yours.</p>
+<div class="card">
+<div class="tabs" id="s3-tplTabs"></div>
+<div class="grid2">
+<label class="field"><span>Who you are</span><input type="text" id="s3-pWho"></label>
+<label class="field"><span>Context</span><input type="text" id="s3-pCtx"></label>
+<label class="field"><span>Task</span><input type="text" id="s3-pTask"></label>
+<label class="field"><span>Format</span><input type="text" id="s3-pFmt"></label>
+</div>
+<label class="field" style="margin-top:12px"><span>Limits</span><input type="text" id="s3-pLim"></label>
+<div class="grid2" style="margin-top:14px">
+<div><p><b>Your prompt</b></p><div class="prompt" id="s3-pOut"></div></div>
+<div><p><b>Strength check</b></p><div class="bars" id="s3-pMeter" style="margin-top:10px"></div><ul class="take" id="s3-pTips" style="margin-top:12px;font-size:15px"></ul></div>
+</div></div>
+<div class="hands"><h3>Hands-on (4 min)</h3><ol>
+<li>Write a weak one-line prompt about your own research and run it in Claude or ChatGPT.</li>
+<li>Fill in the five boxes for the same request until the strength check reaches 5 of 5.</li>
+<li>Copy the strong prompt, run it in the same tool, and compare the two answers. Then try one follow-up.</li></ol></div>
+</section>
+<section class="slide" id="s3-demos">
+<div class="sec-head"><span class="sec-num">03</span><h2>Practical demonstrations</h2><span class="time">4 min</span></div>
+<p class="say">Four common tasks. Run one live.</p>
+<div class="tabs" id="s3-demoTabs"></div>
+<div class="card" id="s3-demoView"></div>
+</section>
+<section class="slide" id="s3-arabic">
+<div class="sec-head"><span class="sec-num">04</span><h2>Working in Arabic</h2><span class="tag">Hands-on</span><span class="time">3 min</span></div>
+<ul class="pts"><li>Say which Arabic you want: formal Modern Standard Arabic or Kuwaiti dialect</li><li>Give the key terms yourself, in Arabic and English</li><li>Check terms, sources and right-to-left layout</li></ul><div class="prompt" dir="rtl">ترجم الملخص التالي إلى العربية الفصحى بأسلوب أكاديمي يناسب مجلة محكّمة في الشريعة والقانون. استخدم هذه المصطلحات كما هي: [المصطلحات]. لا تضف أي معلومة ليست في النص الأصلي، وفي النهاية اذكر المصطلحات التي لم تكن متأكدًا من ترجمتها.
+
+[الملخص بالإنجليزية]</div><div class="prompt" dir="rtl">أنا باحث في القانون المدني الكويتي. اكتب مسودة فقرة تمهيدية من 150 كلمة بالعربية الفصحى عن [الموضوع]. لا تكتب أرقام مواد قانونية أو أحكامًا قضائية أو آيات أو أحاديث أو مراجع، وضع مكانها [مرجع] لأضيفها بنفسي من المصدر الأصلي.</div>
+<div class="hands"><h3>Hands-on (2 min)</h3><ol>
+<li>Run one prompt with your own abstract or topic.</li>
+<li>Ask the same thing in English and compare the two answers.</li></ol></div>
+<div class="watch"><b>Always check in the original:</b> every verse, hadith, legal article, ruling and reference.</div>
+</section>
+<section class="slide" id="s3-evaluate">
+<div class="sec-head"><span class="sec-num">05</span><h2>Evaluating and refining responses</h2><span class="tag">Hands-on</span><span class="time">4 min</span></div>
+<p class="say">Tick every problem in this answer.</p>
+<p class="note"><b>Question:</b> What does research say about AI tutors and exam scores in university courses?</p>
+<div class="ptext" style="font-family:var(--f-body);font-size:15.5px;margin-top:6px">AI tutors clearly improve exam performance. Johnson et al. (2019) found that students who used an AI tutor scored 23% higher on final exams across 40 universities. This effect is consistent across all subjects and student levels, so universities should adopt AI tutors in every course.</div>
+<p class="note" style="margin-top:6px">"Johnson et al. (2019)" is invented for this exercise.</p>
+<div class="poll" id="s3-rubric" style="margin-top:12px"></div>
+<p class="status" id="s3-rOut"></p>
+<div id="s3-rFix"></div>
+<div class="hands"><h3>Hands-on (2 min)</h3><ol>
+<li>Take the answer you got from your own strong prompt.</li>
+<li>Check it against the same five problems.</li>
+<li>Send one follow-up that fixes the biggest problem, and compare the new answer.</li></ol></div>
+</section>
+<section class="slide" id="s3-check">
+<div class="sec-head"><span class="sec-num">06</span><h2>Check your understanding</h2><span class="time">1 min</span></div>
+
+<div class="quiz" id="s3-quiz"></div>
+<h3 style="margin-top:26px;font-size:18px">Takeaways</h3>
+<ul class="take" style="margin-top:10px">
+<li>Give five parts: who you are, context, task, format and limits.</li>
+<li>Treat the first answer as a draft and refine it.</li>
+<li>Judge every answer for accuracy, real sources, fit and honesty about doubt.</li>
+</ul>
+</section>
+<section class="slide" id="s3-break">
+<div class="sec-head"><span class="sec-num">07</span><h2>Break</h2><span class="time">30 min</span></div>
+
+<p class="big" style="margin:8px 0 14px">30-minute break</p>
+<ul class="pts"><li>Back at 1:30 for Section 4: automating research tasks</li><li>Keep your Claude and ChatGPT tabs open</li></ul>
+</section>
+
+<div class="navlinks"><a href="#start">Workshop home</a><a href="#section-2">Previous: 2. Applications across the research lifecycle</a><a href="#section-4">Next: 4. Streamlining and automating (after a 30-minute break)</a></div>
+</main>
+<nav class="pnav" aria-label="Presentation controls"><button id="s3-pPrev" type="button">Previous</button><span id="s3-pCount">1</span><button id="s3-pNext" type="button">Next</button><button id="s3-pExit" type="button">Exit</button></nav>
+</div><div class="view" id="v-s4" data-hash="section-4" data-title="Section 4: Streamlining and Automating Research Tasks">
+<header class="topbar"><div class="wrap">
+<div class="row"><span class="course">Workshop · Generative AI in Scientific Research · Section 4 of 6</span><span class="tb-btns"><button class="present-btn" id="s4-presentBtn" type="button">Present</button></span></div>
+<h1>Streamlining and automating research tasks</h1>
+<p class="sub">How to spot repetitive tasks worth handing over, how to turn many papers into one checkable table, and how projects, scheduled tasks and agents build workflows without any coding.</p>
+<div class="goals"><span>20 minutes</span><span>Choose what to automate</span><span>Estimate the real time saved</span></div>
+</div></header>
+<main class="wrap">
+<section class="slide" id="s4-find">
+<div class="sec-head"><span class="sec-num">01</span><h2>Which research tasks are worth automating?</h2><span class="time">3 min</span></div>
+<ul class="pts"><li>Frequent and slow</li><li>Little judgment needed</li><li>Little harm if a mistake slips through</li></ul>
+<div class="card">
+<div class="tabs" id="s4-taskTabs"></div>
+<div class="sliders">
+<label for="s4-aFreq"><span>Times per month</span><input type="range" id="s4-aFreq" min="1" max="30" step="1"><span class="v" id="s4-aFreqV"></span></label>
+<label for="s4-aMin"><span>Minutes each time</span><input type="range" id="s4-aMin" min="5" max="300" step="5"><span class="v" id="s4-aMinV"></span></label>
+<label for="s4-aJud"><span>Judgment needed</span><input type="range" id="s4-aJud" min="1" max="3" step="1"><span class="v" id="s4-aJudV"></span></label>
+<label for="s4-aRisk"><span>Harm if a mistake slips through</span><input type="range" id="s4-aRisk" min="1" max="3" step="1"><span class="v" id="s4-aRiskV"></span></label>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div class="stat"><div class="k">Time on this task per month</div><div class="big" id="s4-aHours"></div></div>
+<div class="stat"><div class="k">Verdict</div><div class="big" id="s4-aVerdict" style="font-size:clamp(22px,3.4vw,30px)"></div></div>
+</div>
+<p class="status" id="s4-aWhy"></p></div>
+</section>
+<section class="slide" id="s4-extract">
+<div class="sec-head"><span class="sec-num">02</span><h2>Automating literature summaries and extracting information</h2><span class="tag">Hands-on</span><span class="time">6 min</span></div>
+<ul class="pts"><li>Many papers into one table</li><li>Ask for the exact quote behind every cell</li><li>Then each cell takes seconds to check</li></ul>
+<p class="note">This abstract is invented for the exercise.</p>
+<div class="ptext" style="font-family:var(--f-body);font-size:15.5px;margin-top:6px" id="s4-abs"></div>
+<div class="btnrow" style="margin-top:12px"><button class="btn primary" type="button" id="s4-xBtn">Extract into a table</button><span class="note">Click a row to highlight its source.</span></div>
+<div class="tblwrap" style="margin-top:10px"><table class="tbl"><thead><tr><th>Field</th><th>Extracted</th><th>Quote from the abstract</th></tr></thead><tbody id="s4-xBody"></tbody></table></div>
+<div class="hands"><h3>Hands-on (4 min)</h3><ol>
+<li>Copy two or three abstracts from your own field from Google Scholar or your library database.</li>
+<li>Paste them into Claude or ChatGPT with the prompt below, or upload the PDFs.</li>
+<li>Check two cells against the quotes. Did any cell say something the quote does not support?</li></ol>
+<div class="prompt">I will paste several abstracts (or upload PDFs). For each study, fill one row of a table with these columns: author and year, aim, design, participants, setting, measures, main finding, limitation. In a last column, give the exact sentence from the text that supports the main finding, with a page number if it is a PDF. Write &#x27;not stated&#x27; when something is missing, and never fill a cell from your general knowledge.</div></div>
+</section>
+<section class="slide" id="s4-agents">
+<div class="sec-head"><span class="sec-num">03</span><h2>Agents and automated workflows</h2><span class="tag">Hands-on</span><span class="time">6 min</span></div>
+<p class="say">Automation without code. Most of it is on paid plans.</p>
+<div class="grid3">
+<div class="card"><p><b>Projects with instructions</b></p><p class="note">Set files and instructions once</p></div>
+<div class="card"><p><b>Scheduled tasks</b></p><p class="note">A prompt that runs on a schedule</p></div>
+<div class="card"><p><b>Agents</b></p><p class="note">Multi-step work across files and apps</p></div>
+<div class="card"><p><b>Instructions and memory</b></p><p class="note">Tell it once how you like answers</p></div>
+<div class="card"><p><b>Connectors</b></p><p class="note">Search and read your accounts</p></div>
+<div class="card"><p><b>Reusable assistants</b></p><p class="note">Fixed setup for a lab or course</p></div>
+</div>
+<p class="tryit">Anatomy of a workflow: a weekly literature digest</p>
+<p class="note">Five parts. The last one is always yours.</p>
+<div class="stages" id="s4-wf" style="margin-top:10px"></div>
+<div class="card" id="s4-wfView"></div>
+<div class="hands"><h3>Hands-on (2 min, free plans)</h3><ol>
+<li>Create a project in Claude or ChatGPT called "My research project".</li>
+<li>Add the instruction below, then ask a question in a new chat inside the project and see the instruction at work.</li></ol>
+<div class="prompt">I am a researcher in [your field] at Kuwait University. Answer in clear academic English, flag anything you are unsure about, never invent references, and ask me a question when my request is missing information.</div></div>
+<div class="watch"><b>Watch out for:</b> agents take real actions. Read the plan first, and make sending or changing ask you first.</div>
+</section>
+<section class="slide" id="s4-time">
+<div class="sec-head"><span class="sec-num">04</span><h2>How much time will you actually save?</h2><span class="time">4 min</span></div>
+<p class="say">Saving = time by hand minus time with AI, including checking.</p>
+<div class="card">
+<div class="sliders">
+<label for="s4-tN"><span>Times a week</span><input type="range" id="s4-tN" min="1" max="20" step="1" value="5"><span class="v" id="s4-tNV"></span></label>
+<label for="s4-tB"><span>Minutes by hand</span><input type="range" id="s4-tB" min="5" max="180" step="5" value="20"><span class="v" id="s4-tBV"></span></label>
+<label for="s4-tA"><span>Minutes with AI, including checking</span><input type="range" id="s4-tA" min="0" max="180" step="1" value="5"><span class="v" id="s4-tAV"></span></label>
+<label for="s4-tW"><span>Weeks you will do it</span><input type="range" id="s4-tW" min="1" max="52" step="1" value="20"><span class="v" id="s4-tWV"></span></label>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div class="stat"><div class="k">Hours saved</div><div class="big" id="s4-tH"></div></div>
+<div class="stat"><div class="k">In words</div><p id="s4-tCalc" style="margin-top:6px"></p></div>
+</div>
+<p class="status" id="s4-tMsg"></p></div>
+</section>
+<section class="slide" id="s4-check">
+<div class="sec-head"><span class="sec-num">05</span><h2>Check your understanding</h2><span class="time">1 min</span></div>
+
+<div class="quiz" id="s4-quiz"></div>
+<h3 style="margin-top:26px;font-size:18px">Takeaways</h3>
+<ul class="take" style="margin-top:10px">
+<li>Automate tasks that are frequent, slow, low in judgment and low in risk.</li>
+<li>Ask for the source sentence behind every extracted cell.</li>
+<li>Count checking time before deciding a task is worth automating.</li>
+</ul>
+</section>
+
+<div class="navlinks"><a href="#start">Workshop home</a><a href="#section-3">Previous: 3. Effective prompting</a><a href="#section-5">Next: 5. Ethical use and integrity</a></div>
+</main>
+<nav class="pnav" aria-label="Presentation controls"><button id="s4-pPrev" type="button">Previous</button><span id="s4-pCount">1</span><button id="s4-pNext" type="button">Next</button><button id="s4-pExit" type="button">Exit</button></nav>
+</div><div class="view" id="v-s5" data-hash="section-5" data-title="Section 5: Ethical Use and Academic Integrity">
+<header class="topbar"><div class="wrap">
+<div class="row"><span class="course">Workshop · Generative AI in Scientific Research · Section 5 of 6</span><span class="tb-btns"><button class="present-btn" id="s5-presentBtn" type="button">Present</button></span></div>
+<h1>Ethical use, academic integrity and best practices</h1>
+<p class="sub">Hallucinations and how to verify, authorship and disclosure, privacy, intellectual property and bias, and the university, publisher and conference policies that apply to your work.</p>
+<div class="goals"><span>20 minutes</span><span>Verify before you cite</span><span>Write a disclosure statement</span></div>
+</div></header>
+<main class="wrap">
+<section class="slide" id="s5-principles">
+<div class="sec-head"><span class="sec-num">01</span><h2>Five principles of responsible use</h2><span class="time">2 min</span></div>
+<p class="say">Five habits. Click one.</p>
+<div class="stages" id="s5-pr"></div>
+<div class="card" id="s5-prView"></div>
+</section>
+<section class="slide" id="s5-halluc">
+<div class="sec-head"><span class="sec-num">02</span><h2>Hallucinations, fabricated citations and verification</h2><span class="tag">Hands-on</span><span class="time">3 min</span></div>
+
+<div class="grid2">
+<ul class="pts"><li>A hallucination is a confident statement that is false</li><li>Fake references, wrong details, or real papers misquoted</li><li>Web search reduces it but does not remove it</li></ul>
+<div class="grid2" style="align-content:start">
+<div class="stat"><div class="big">55%</div><div class="k">of GPT-3.5 references were fabricated</div></div>
+<div class="stat"><div class="big">18%</div><div class="k">of GPT-4 references were fabricated</div></div>
+<p class="note" style="grid-column:1/-1">Walters and Wilder (2023), Scientific Reports 13, 14045.</p></div>
+</div>
+<p class="tryit">Before you cite: a verification checklist</p>
+<div class="card">
+<div class="poll" id="s5-vlist"></div>
+<div class="bars" id="s5-vBar" style="margin-top:12px"></div>
+<p class="status" id="s5-vOut"></p></div>
+<div class="hands"><h3>Hands-on (1 min)</h3><ol><li>Take one reference you got in Section 2 and run it through all six checks.</li></ol></div>
+</section>
+<section class="slide" id="s5-author">
+<div class="sec-head"><span class="sec-num">03</span><h2>Authorship, plagiarism and disclosure</h2><span class="tag">Hands-on</span><span class="time">3 min</span></div>
+
+<div class="grid2">
+<div class="card"><p class="note">Committee on Publication Ethics (COPE), February 2023</p>
+<p style="margin-top:6px">"AI tools cannot be listed as an author of a paper."</p>
+<p style="margin-top:6px">"Authors are fully responsible for the content of their manuscript, even those parts produced by an AI tool."</p></div>
+<ul class="pts"><li>AI text submitted as your own is not acceptable at KU</li><li>AI detectors are unreliable</li><li>Honest disclosure is the real protection</li></ul>
+</div>
+<p class="tryit">Build your disclosure statement</p>
+<div class="card">
+<div class="grid2">
+<label class="field"><span>Tool</span><select id="s5-dTool"><option>Claude (Anthropic)</option><option>ChatGPT (OpenAI)</option><option>Claude (Anthropic) and ChatGPT (OpenAI)</option></select></label>
+<label class="field"><span>Where it goes</span><select id="s5-dWhere"><option>Methods section</option><option>Acknowledgements</option><option>Thesis declaration page</option></select></label>
+</div>
+<p style="margin-top:12px"><b>What you used it for</b></p>
+<div class="poll" id="s5-dUse"></div>
+<p style="margin-top:12px"><b>How you checked it</b></p>
+<div class="poll" id="s5-dCheck"></div>
+<p style="margin-top:12px"><b>Your statement</b></p>
+<div class="prompt" id="s5-dOut"></div>
+<p class="note" style="margin-top:6px">Follow your journal's or college's own wording where it gives one.</p></div>
+<div class="hands"><h3>Hands-on (1 min)</h3><ol><li>Tick what you used AI for today, copy your statement and keep it for your next paper or thesis.</li></ol></div>
+</section>
+<section class="slide" id="s5-privacy">
+<div class="sec-head"><span class="sec-num">04</span><h2>Privacy, confidentiality and intellectual property</h2><span class="tag">Hands-on</span><span class="time">5 min</span></div>
+<p class="say">Would you upload it? Safe, only after changes, or never.</p>
+<div class="flip" id="s5-up"></div>
+<div class="hands"><h3>Hands-on (2 min): turn off training on your chats</h3><ol>
+<li><b>Claude:</b> Settings, Privacy, then turn off "Help improve our AI models".</li>
+<li><b>ChatGPT:</b> Settings, Data Controls, then turn off "Improve the model for everyone".</li>
+<li>For a one-off sensitive question in ChatGPT, use a Temporary Chat.</li></ol></div>
+<div class="watch"><b>Off is not the same as private.</b> Identifiable or confidential data still stays out.</div>
+<div class="watch"><b>Bias:</b> answers about the Gulf, Arabic sources or local law can be thin or wrong. Compare Arabic and English.</div>
+</section>
+<section class="slide" id="s5-policy">
+<div class="sec-head"><span class="sec-num">05</span><h2>Institutional, publisher and conference policies</h2><span class="time">4 min</span></div>
+<p class="say">Three layers. Follow the strictest.</p>
+<div class="tabs" id="s5-polTabs"></div>
+<div class="card" id="s5-polView"></div>
+<p class="tryit">Before you submit: find your journal's AI rules</p><ul class="pts"><li>Open the journal's Guide for authors and search for "AI"</li><li>Then read the publisher's AI policy page</li><li>Note where to disclose, what is allowed, and any rule on images</li></ul><div class="prompt">Here is the Guide for authors of [journal name], pasted below. List every rule about generative AI: whether I must disclose it, where the statement goes, which uses are allowed or banned, and any rule about AI images or figures. Quote the exact sentence for each rule, and write &#x27;not stated&#x27; where the text says nothing.</div>
+</section>
+<section class="slide" id="s5-cases">
+<div class="sec-head"><span class="sec-num">06</span><h2>Case vote and check your understanding</h2><span class="time">3 min</span></div>
+<p class="say">Vote on each case, then reveal.</p>
+<div class="flip" id="s5-cases"></div>
+<div class="quiz" id="s5-quiz" style="margin-top:20px"></div>
+<h3 style="margin-top:26px;font-size:18px">Takeaways</h3>
+<ul class="take" style="margin-top:10px">
+<li>You are responsible for every word, number and reference.</li>
+<li>Verify before you cite, and disclose how you used AI.</li>
+<li>Never upload identifiable or confidential material. Follow the strictest policy.</li>
+</ul>
+</section>
+
+<div class="navlinks"><a href="#start">Workshop home</a><a href="#section-4">Previous: 4. Streamlining and automating</a><a href="#section-6">Next: 6. Integrating with your tools</a></div>
+</main>
+<nav class="pnav" aria-label="Presentation controls"><button id="s5-pPrev" type="button">Previous</button><span id="s5-pCount">1</span><button id="s5-pNext" type="button">Next</button><button id="s5-pExit" type="button">Exit</button></nav>
+</div><div class="view" id="v-s6" data-hash="section-6" data-title="Section 6: Integrating GenAI with Research and Productivity Tools">
+<header class="topbar"><div class="wrap">
+<div class="row"><span class="course">Workshop · Generative AI in Scientific Research · Section 6 of 6</span><span class="tb-btns"><button class="present-btn" id="s6-presentBtn" type="button">Present</button></span></div>
+<h1>Integrating generative AI with research and productivity tools</h1>
+<p class="sub">Spreadsheets, slides and documents, connected applications, and a complete workflow that takes one dataset from analysis to a report and a presentation.</p>
+<div class="goals"><span>20 minutes</span><span>Use AI inside the tools you already use</span><span>Run a data to slides workflow</span></div>
+</div></header>
+<main class="wrap">
+<section class="slide" id="s6-map">
+<div class="sec-head"><span class="sec-num">01</span><h2>Which tool does what</h2><span class="time">1 min</span></div>
+
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th>Work</th><th>Claude</th><th>ChatGPT</th></tr></thead>
+<tbody>
+<tr><td><b>Spreadsheets</b></td><td>Analyzes files and creates Excel. Works inside Google Sheets.</td><td>Analyzes files. ChatGPT Work creates spreadsheets.</td></tr>
+<tr><td><b>Slides</b></td><td>Creates PowerPoint. Works inside Google Slides.</td><td>ChatGPT Work creates slide decks.</td></tr>
+<tr><td><b>Documents</b></td><td>Creates Word files. Works inside Google Docs.</td><td>Edits pasted text. ChatGPT Work creates documents.</td></tr>
+<tr><td><b>Your accounts</b></td><td>Connectors</td><td>Plugins and apps</td></tr>
+</tbody></table></div>
+</section>
+<section class="slide" id="s6-sheets">
+<div class="sec-head"><span class="sec-num">02</span><h2>Excel and Google Sheets: cleaning, formulas and charts</h2><span class="tag">Hands-on</span><span class="time">4 min</span></div>
+<p class="say">Ask for the formula and what every part does.</p>
+<p class="note">Practice survey columns: A id, B college, C year, D study hours, E sleep hours, F uses AI, G GPA. Rows 2 to 21.</p>
+<details class="card" style="margin-top:10px"><summary><b>Show the practice survey</b></summary><div class="tblwrap" style="margin-top:10px"><table class="tbl" id="s6-svTbl"></table></div></details>
+<p class="tryit">Now try it: pick a formula</p>
+<div class="card">
+<div class="tabs" id="s6-fTabs"></div>
+<p class="ptext" id="s6-fFormula" style="font-size:16px"></p>
+<div class="legend" id="s6-fParts" style="margin-top:10px"></div>
+<div class="grid2" style="margin-top:12px"><div class="stat"><div class="k">Result on the practice survey</div><div class="big" id="s6-fVal"></div></div><p class="status" id="s6-fMsg" style="margin-top:0"></p></div>
+</div>
+<div class="hands"><h3>Hands-on (2 min)</h3><ol>
+<li>Ask for one formula you would use in your own data with the first prompt, and test it on survey.csv.</li>
+<li>Upload survey.csv and run the second prompt to clean it and draw a chart.</li></ol><div class="prompt">My spreadsheet has these columns: A id, B college, C year, D study_hours, E sleep_hours, F uses_ai (yes or no), G gpa, with data in rows 2 to 21. Write an Excel formula for [what you want]. Explain what each part of the formula does, tell me how empty cells are handled, and tell me how to check the result by hand.</div><div class="prompt">Clean this file: list every missing, impossible or unusual value and suggest a fix, but change nothing until I agree. Then create a chart comparing mean GPA for students who use AI and those who do not, and return a new Excel file with the cleaned data and the chart.</div></div>
+</section>
+<section class="slide" id="s6-slides">
+<div class="sec-head"><span class="sec-num">03</span><h2>PowerPoint and Google Slides: from findings to a deck</h2><span class="tag">Hands-on</span><span class="time">3 min</span></div>
+<p class="say">AI proposes the structure. You check every number.</p>
+<div class="card">
+<div class="grid2">
+<label class="field"><span>Topic</span><input type="text" id="s6-sTopic" value="Study habits and AI use among Kuwait University students"></label>
+<label class="field"><span>Audience</span><select id="s6-sAud"><option>Conference session</option><option>Thesis defense</option><option>Class lecture</option><option>Policy makers</option></select></label>
+</div>
+<div class="sliders" style="margin-top:12px"><label for="s6-sMin"><span>Minutes to speak</span><input type="range" id="s6-sMin" min="5" max="30" step="1" value="10"><span class="v" id="s6-sMinV"></span></label></div>
+<div class="grid2" style="margin-top:14px">
+<div><p><b>Suggested outline</b></p><ol id="s6-sOut" style="padding-left:22px;margin-top:6px"></ol></div>
+<div><p><b>Prompt</b></p><div class="prompt" id="s6-sPrompt"></div></div>
+</div></div>
+<div class="hands"><h3>Hands-on (1 min)</h3><ol><li>Set your own topic, audience and length, and run the prompt. Ask for one diagram or visual idea per slide as a follow-up.</li></ol></div>
+</section>
+<section class="slide" id="s6-docs">
+<div class="sec-head"><span class="sec-num">04</span><h2>Word and Google Docs: editing and reporting</h2><span class="time">2 min</span></div>
+<p class="say">Four prompts researchers use most with documents.</p>
+<div class="tabs" id="s6-dTabs"></div>
+<div class="card" id="s6-dView"></div>
+</section>
+<section class="slide" id="s6-apps">
+<div class="sec-head"><span class="sec-num">05</span><h2>Connected applications</h2><span class="time">1 min</span></div>
+<ul class="pts"><li>Connectors let the AI search and read your accounts</li><li>A connector sees what your account sees</li><li>Some requests only read. Others send or change</li></ul>
+<div class="flip" id="s6-conn"></div>
+<div class="watch"><b>Good practice:</b> connect only what the task needs, and make sending or changing ask you first.</div>
+</section>
+<section class="slide" id="s6-rconn">
+<div class="sec-head"><span class="sec-num">06</span><h2>Research connectors: databases inside the chat</h2><span class="tag">Hands-on</span><span class="time">3 min</span></div>
+<ul class="pts"><li>Claude: Customize, Connectors, browse the directory</li><li>ChatGPT: browse the Plugins directory</li><li>No listing? Paste the tool's connector address</li></ul>
+<div class="grid3">
+<div class="card"><p><b>Consensus</b></p><p class="note">Answers from 400 million papers. Claude and ChatGPT.</p></div>
+<div class="card"><p><b>PubMed and bioRxiv</b></p><p class="note">Biomedical papers and preprints. Claude, no sign-in.</p></div>
+<div class="card"><p><b>Undermind</b></p><p class="note">Deep literature search agent. Claude and ChatGPT.</p></div>
+</div>
+<p class="note" style="margin-top:8px">The full list, with plans, is on the Handout page.</p>
+<div class="hands"><h3>Hands-on (2 min)</h3><ol>
+<li>Turn on one research connector, such as Consensus or PubMed in Claude.</li>
+<li>Run the prompt below on your own topic, then open two of the DOIs.</li></ol>
+<div class="prompt">Using the research connector, find 5 peer-reviewed studies on [your topic] published since 2020. For each one, give the design, the sample size, the main finding and the DOI. Then tell me where the studies disagree.</div></div>
+</section>
+<section class="slide" id="s6-toolkit">
+<div class="sec-head"><span class="sec-num">07</span><h2>What researchers are using now</h2><span class="time">3 min</span></div>
+
+<div class="grid3">
+<div class="card"><p><b>Find papers</b></p><p class="note">Consensus, Undermind, ResearchRabbit</p></div>
+<div class="card"><p><b>Read and synthesize</b></p><p class="note">Elicit, NotebookLM</p></div>
+<div class="card"><p><b>Check citations</b></p><p class="note">Scite</p></div>
+<div class="card"><p><b>Figures</b></p><p class="note">PaperBanana, BioRender</p></div>
+<div class="card"><p><b>Write</b></p><p class="note">Overleaf AI</p></div>
+<div class="card"><p><b>Data and references</b></p><p class="note">Julius, Zotero</p></div>
+</div>
+<p class="note" style="margin-top:10px">One line on each, with free or paid and what connects to Claude or ChatGPT, is on the Handout page.</p>
+</section>
+<section class="slide" id="s6-flow">
+<div class="sec-head"><span class="sec-num">08</span><h2>A practical workflow: from data to report and presentation</h2><span class="time">2 min</span></div>
+<p class="say">One study, four steps. Click each.</p>
+<div class="stages" id="s6-pipe"></div>
+<div class="card" id="s6-pipeView"></div>
+</section>
+<section class="slide" id="s6-check">
+<div class="sec-head"><span class="sec-num">09</span><h2>Check your understanding</h2><span class="time">1 min</span></div>
+
+<div class="quiz" id="s6-quiz"></div>
+<h3 style="margin-top:26px;font-size:18px">Takeaways</h3>
+<ul class="take" style="margin-top:10px">
+<li>Ask for formulas with an explanation, and check one result by hand.</li>
+<li>Let AI propose structure, and check every number yourself.</li>
+<li>Connect only what a task needs, and make sending ask first.</li>
+</ul>
+<div class="hands"><h3>Before you leave</h3><ol><li>Write down one thing you will try with AI this week, and one thing you will always check.</li></ol></div>
+</section>
+
+<div class="navlinks"><a href="#start">Workshop home</a><a href="#section-5">Previous: 5. Ethical use and integrity</a></div>
+</main>
+<nav class="pnav" aria-label="Presentation controls"><button id="s6-pPrev" type="button">Previous</button><span id="s6-pCount">1</span><button id="s6-pNext" type="button">Next</button><button id="s6-pExit" type="button">Exit</button></nav>
+</div><div class="view" id="v-handout" data-hash="handout" data-title="Workshop handout: GenAI in Scientific Research">
+<header class="topbar"><div class="wrap">
+<div class="row"><span class="course">Workshop · Generative AI in Scientific Research</span><span class="tb-btns"><button class="present-btn" id="handout-presentBtn" type="button">Present</button></span></div>
+<h1>Workshop handout</h1>
+<p class="sub">What to bring, the practice data, a first-week starter kit, a when-not-to-use-AI checklist, research tools, plans and sources.</p>
+<div class="goals"><span>Keep this page</span><span>Plans change often</span></div>
+</div></header>
+<main class="wrap">
+<section class="slide" id="handout-bring">
+<div class="sec-head"><span class="sec-num">01</span><h2>What to bring</h2><span class="time">Before the workshop</span></div>
+<ul class="pts"><li>Free accounts on Claude and ChatGPT, signed in on a laptop</li><li>One paragraph of your own writing with no private data</li><li>The topic of one study you are working on or planning</li></ul>
+<p class="note">Kuwait University policy on generative AI: <a href="https://www.ku.edu.kw/generative-artificial-intelligence-genai-policy">ku.edu.kw</a></p>
+</section>
+<section class="slide" id="handout-survey">
+<div class="sec-head"><span class="sec-num">02</span><h2>Practice survey</h2><span class="time">survey.csv</span></div>
+<p class="say">Copy this into a text editor and save it as survey.csv, or paste it into a spreadsheet.</p>
+<p class="note">Made-up data for 20 students. Student 13 has no study hours and student 19 reported 90 hours a week. Both are deliberate, for the data activities.</p>
+<div class="prompt">id,college,year,study_hours,sleep_hours,uses_ai,gpa
+1,Science,2,14,7,yes,3.4
+2,Law,3,10,6,no,3.1
+3,Arts,1,8,8,yes,2.9
+4,Science,4,20,6,no,3.7
+5,Business,2,12,7,yes,3.2
+6,Law,1,9,5,no,2.6
+7,Arts,3,15,7,yes,3.5
+8,Business,4,11,6,no,3.0
+9,Science,1,16,8,yes,3.3
+10,Law,2,13,7,yes,3.4
+11,Arts,4,7,6,no,2.7
+12,Business,3,18,7,yes,3.6
+13,Science,3,,7,no,3.2
+14,Law,4,12,6,yes,3.1
+15,Arts,2,10,9,no,3.0
+16,Business,1,6,5,yes,2.5
+17,Science,2,22,7,no,3.8
+18,Law,3,14,8,yes,3.3
+19,Arts,1,90,7,no,2.8
+20,Business,2,13,6,yes,3.2</div>
+</section>
+<section class="slide" id="handout-kit">
+<div class="sec-head"><span class="sec-num">03</span><h2>First-week starter kit: five prompts to try</h2><span class="time">This week</span></div>
+<p class="say">Try one a day on your own work. Each one asks for something you can check.</p>
+<p class="tryit">1. Understand a paper</p><div class="prompt">I am a researcher in [your field]. From the attached paper, give me its research question, method, sample, main findings and limitations. Add the page number for each point so I can check it.</div>
+<p class="tryit">2. Sharpen a research question</p><div class="prompt">Here is my research question: [question]. Act as a critical supervisor. Tell me what is vague, what is too broad, and what could not be measured, then suggest two sharper versions. Do not invent literature.</div>
+<p class="tryit">3. Inspect your data first</p><div class="prompt">Before any analysis, describe each column of the attached file and list missing values, impossible values and outliers. Then ask me how to handle each one before you continue.</div>
+<p class="tryit">4. Edit your own paragraph</p><div class="prompt">Edit this paragraph for clarity and grammar. Keep my voice and meaning, and do not add new facts, numbers or citations. Show the edited version, then list each change and why you made it.</div>
+<p class="tryit">5. Find a journal's AI rules</p><div class="prompt">Here is the Guide for authors of [journal name], pasted below. List every rule about generative AI: whether I must disclose it, where the statement goes, which uses are allowed or banned, and any rule about AI images or figures. Quote the exact sentence for each rule, and write &#x27;not stated&#x27; where the text says nothing.</div>
+</section>
+<section class="slide" id="handout-whennot">
+<div class="sec-head"><span class="sec-num">04</span><h2>When not to use AI</h2><span class="time">Checklist</span></div>
+
+<ul class="take">
+<li><b>Identifiable data:</b> patient records, participant names or anything your ethics approval or consent forms do not cover.</li>
+<li><b>Material shared in confidence:</b> a manuscript or grant you are reviewing, exam papers, or unpublished work by others.</li>
+<li><b>Unchecked sources:</b> any citation, quote, verse, hadith, legal article or figure you have not checked in the original.</li>
+<li><b>Writing you will submit as your own:</b> Kuwait University's policy does not accept AI text submitted as your work.</li>
+<li><b>Primary research images or data:</b> never create, fill in or alter them with AI.</li>
+<li><b>Decisions about people:</b> grading, hiring, admission or anything that judges a person.</li>
+<li><b>When the rules say no:</b> the course, journal, conference or funder forbids it.</li>
+<li><b>When you cannot check the answer:</b> if you could not spot a mistake, do not rely on it.</li>
+</ul>
+<p class="note" style="margin-top:10px">When unsure, ask your supervisor or editor before you use it, and disclose what you did.</p>
+</section>
+<section class="slide" id="handout-tools">
+<div class="sec-head"><span class="sec-num">05</span><h2>Research tools and connectors</h2><span class="time">Reference</span></div>
+<ul class="pts"><li>Claude: Customize, Connectors, then browse or add a custom connector</li><li>ChatGPT: the Plugins directory. Custom connectors need developer mode</li><li>Name the connector in your prompt so it is actually used</li></ul><div class="tblwrap"><table class="tbl"><thead><tr><th>Tool</th><th>Use</th><th>What it does</th><th>Free or paid</th><th>Claude</th><th>ChatGPT</th></tr></thead><tbody><tr><td><b>Consensus</b></td><td>Find papers</td><td>Answers questions from 400 million papers, with links</td><td>Free plan, paid Pro and Deep</td><td>Yes, sign-in</td><td>Yes, Plugins directory</td></tr><tr><td><b>Undermind</b></td><td>Find papers</td><td>Search agent that reads full texts</td><td>Free plan, Pro about $16 a month (yearly)</td><td>Yes</td><td>Yes</td></tr><tr><td><b>ResearchRabbit</b></td><td>Find papers</td><td>Maps a field from seed papers</td><td>Free, RR+ about $10 a month</td><td>Not stated</td><td>Not stated</td></tr><tr><td><b>Elicit</b></td><td>Read and synthesize</td><td>Searches 138 million papers, pulls data into tables</td><td>Free Basic, paid Plus and Pro</td><td>Yes, sign-in</td><td>Not confirmed</td></tr><tr><td><b>NotebookLM</b></td><td>Read and synthesize</td><td>Answers only from sources you upload</td><td>Free (50 sources a notebook), paid Google AI plans</td><td>No</td><td>No</td></tr><tr><td><b>Scite</b></td><td>Check citations</td><td>Shows if later papers support or contrast a claim</td><td>Paid, free trial</td><td>Yes, paid or trial</td><td>Yes, paid or trial</td></tr><tr><td><b>PubMed</b></td><td>Database</td><td>Biomedical abstracts and PubMed Central full text</td><td>Free</td><td>Yes, no sign-in</td><td>Not confirmed</td></tr><tr><td><b>bioRxiv and medRxiv</b></td><td>Database</td><td>Preprints before peer review</td><td>Free</td><td>Yes, no sign-in</td><td>Not confirmed</td></tr><tr><td><b>Clinical Trials, ChEMBL</b></td><td>Database</td><td>Trial registry, drug and compound data</td><td>Free</td><td>Yes</td><td>Not confirmed</td></tr><tr><td><b>Scholar Gateway</b></td><td>Database</td><td>Full text of Wiley journals</td><td>Not stated</td><td>Yes, sign-in</td><td>Not confirmed</td></tr><tr><td><b>PaperBanana</b></td><td>Figures</td><td>Drafts method diagrams from your text</td><td>Research prototype. Community code needs a Gemini or OpenAI key</td><td>Claude Code only, community version</td><td>No</td></tr><tr><td><b>BioRender</b></td><td>Figures</td><td>Drafts editable science figures</td><td>AI uses credits on your BioRender plan</td><td>Yes</td><td>Yes</td></tr><tr><td><b>Overleaf AI</b></td><td>Write</td><td>LaTeX help, writing, Citation Reviewer</td><td>In all Overleaf plans, chat from Student plan</td><td>No</td><td>No</td></tr><tr><td><b>Julius</b></td><td>Data</td><td>Data agent for spreadsheets and charts</td><td>Free tier, Plus about $20 a month</td><td>No</td><td>No</td></tr><tr><td><b>Zotero</b></td><td>References</td><td>Free reference manager</td><td>Free</td><td>Community tools only</td><td>Community tools only</td></tr></tbody></table></div>
+<p class="note" style="margin-top:8px">Checked on each tool's own page or the Claude and ChatGPT directories in December 2026. "Not confirmed" means no official page said so. Prices change often.</p>
+</section>
+<section class="slide" id="handout-plans">
+<div class="sec-head"><span class="sec-num">06</span><h2>Feature and plan guide</h2><span class="time">Reference</span></div>
+
+<p class="lead">Checked on the official Claude and ChatGPT pages on 3 December 2026. Names and limits change often, so check again the week of the workshop.</p>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th>Feature</th><th>Claude</th><th>ChatGPT</th></tr></thead>
+<tbody>
+<tr><td>Chat, file upload, web search</td><td>All plans</td><td>All plans (file uploads limited on Free)</td></tr>
+<tr><td>Deep research with citations</td><td>Research: Pro and higher</td><td>Deep research: limited on Free and Go, full on Plus and higher</td></tr>
+<tr><td>Data analysis on uploaded files</td><td>File creation and code execution: all plans</td><td>Data analysis: limited on Free, full on Go and higher</td></tr>
+<tr><td>Projects</td><td>Free (up to 5) and all paid plans</td><td>All plans</td></tr>
+<tr><td>Memory</td><td>All plans</td><td>Limited on Free, more on paid plans</td></tr>
+<tr><td>Connectors to your accounts</td><td>Connectors: all plans</td><td>Apps that connect to your own tools: Plus and higher</td></tr>
+<tr><td>Scheduled tasks</td><td>Pro and higher</td><td>Go and higher (run from the desktop app)</td></tr>
+<tr><td>Agent for multi-step work</td><td>Cowork: Pro and higher, rolling out</td><td>ChatGPT Work: paid plans on the web, all plans in the desktop app</td></tr>
+<tr><td>Inside Google Docs, Sheets and Slides</td><td>Claude for Google Workspace (beta): Pro and higher</td><td>Not covered here</td></tr>
+<tr><td>Reusable custom assistant</td><td>Projects with instructions</td><td>Custom GPTs: Go and higher</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">Claude Pro costs $20 a month, or $17 a month billed yearly. ChatGPT's pricing page showed no amounts when checked, and prices can differ by country.</p>
+</section>
+<section class="slide" id="handout-sources">
+<div class="sec-head"><span class="sec-num">07</span><h2>Sources</h2><span class="time">Reference</span></div>
+<ul class="take"><li><a href="https://claude.com/pricing">Claude plans and pricing</a></li><li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Use connectors to extend Claude&#x27;s capabilities</a></li><li><a href="https://support.claude.com/en/articles/11088861-use-research-on-claude">Use research on Claude</a></li><li><a href="https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude">Claude Cowork and chat are one Claude</a></li><li><a href="https://support.claude.com/en/articles/16951679-use-claude-in-google-docs-sheets-and-slides">Use Claude in Google Docs, Sheets, and Slides</a></li><li><a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings">Claude model improvement privacy settings</a></li><li><a href="https://chatgpt.com/pricing/">ChatGPT plans</a></li><li><a href="https://openai.com/index/chatgpt-for-your-most-ambitious-work/">ChatGPT Work announcement</a></li><li><a href="https://learn.chatgpt.com/docs/automations">ChatGPT scheduled tasks</a></li><li><a href="https://www.ku.edu.kw/generative-artificial-intelligence-genai-policy">Kuwait University GenAI policy page</a></li><li><a href="https://www.ku.edu.kw/sites/default/files/2024-12/AI%20Policy%202024%20November%20-%20English.pdf">Kuwait University AI Policy, November 2024 (English PDF)</a></li><li><a href="https://doi.org/10.1038/s41598-023-41032-5">Walters and Wilder (2023), Fabrication and errors in the bibliographic citations generated by ChatGPT</a></li><li><a href="https://publicationethics.org/node/56046">COPE position statement on authorship and AI tools</a></li><li><a href="https://help.openai.com/en/articles/7730893-data-controls-faq">OpenAI: data controls FAQ</a></li><li><a href="https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals">Elsevier: generative AI policies for journals</a></li><li><a href="https://group.springernature.com/gp/group/ai/ai-guidance-for-our-researchers-and-communities">Springer Nature: AI guidance for researchers, editors and reviewers</a></li><li><a href="https://taylorandfrancis.com/our-policies/ai-policy/">Taylor and Francis: AI policy</a></li><li><a href="https://claude.com/marketplace/connectors/consensus">Claude connector directory: Consensus</a></li><li><a href="https://claude.com/marketplace/connectors/pubmed">Claude connector directory: PubMed</a></li><li><a href="https://claude.com/marketplace/connectors/biorxiv">Claude connector directory: bioRxiv</a></li><li><a href="https://claude.com/marketplace/connectors/elicit">Claude connector directory: Elicit</a></li><li><a href="https://claude.com/marketplace/connectors/scholar-gateway">Claude connector directory: Scholar Gateway (Wiley)</a></li><li><a href="https://claude.com/docs/claude-science/connectors-and-skills">Claude Science connectors (lists Clinical Trials and ChEMBL)</a></li><li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude custom connectors with remote MCP</a></li><li><a href="https://openai.com/he-IL/business/plugins/consensus/">OpenAI: Consensus in the ChatGPT Plugins directory (Hebrew page)</a></li><li><a href="https://support.goconsensus.com/setting-up-the-consensus-ai-connect-consensus-mcp-server">Consensus: connecting Consensus to Claude and ChatGPT</a></li><li><a href="https://consensus.app/.well-known/pricing.md">Consensus plans</a></li><li><a href="https://undermind.ai/">Undermind</a></li><li><a href="https://elicit.com/pricing">Elicit pricing</a></li><li><a href="https://www.researchrabbit.ai/pricing">ResearchRabbit pricing</a></li><li><a href="https://support.google.com/notebooklm/answer/16213268?hl=en">NotebookLM plans and limits</a></li><li><a href="https://www.scite.ai/mcp">Scite MCP</a></li><li><a href="https://research.google/pubs/paperbanana-automating-academic-illustration-for-ai-scientists/">PaperBanana, Google Research</a></li><li><a href="https://arxiv.org/abs/2601.23265">PaperBanana paper on arXiv</a></li><li><a href="https://pypi.org/project/paperbanana">PaperBanana community package</a></li><li><a href="https://help.biorender.com/hc/en-gb/articles/37237276158109-How-to-use-the-BioRender-MCP-connector">BioRender MCP connector</a></li><li><a href="https://help.biorender.com/hc/en-gb/articles/37585500926237-How-to-generate-custom-figures-with-BioRender-AI">BioRender AI figures</a></li><li><a href="https://fr.overleaf.com/blog/overleaf-ai-now-a-part-of-overleaf-plans">Overleaf AI in Overleaf plans (French page)</a></li><li><a href="https://julius.ai/pricing">Julius pricing</a></li></ul>
+</section>
+
+<div class="navlinks"><a href="#start">Workshop home</a><a href="#section-1">Section 1</a></div>
+</main>
+<nav class="pnav" aria-label="Presentation controls"><button id="handout-pPrev" type="button">Previous</button><span id="handout-pCount">1</span><button id="handout-pNext" type="button">Next</button><button id="handout-pExit" type="button">Exit</button></nav>
+</div>
+<script>
+(function(){const VID="start";const ROOT=document.getElementById("v-"+VID);
+
+function $(id){return document.getElementById(VID+"-"+id);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fm(v,d){d=d===undefined?2:d;return (v<0?"−":"")+Math.abs(v).toFixed(d);}
+function initCopy(){ROOT.querySelectorAll(".prompt").forEach(p=>{if(p.querySelector(".copy"))return;const b=document.createElement("button");b.type="button";b.className="copy";b.textContent="Copy";
+  b.addEventListener("click",()=>{const t=p.dataset.text||[...p.childNodes].filter(n=>n!==b).map(n=>n.textContent).join("");
+    const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400);};
+    try{navigator.clipboard.writeText(t.trim()).then(done,()=>{b.textContent="Select and copy";});}catch(e){b.textContent="Select and copy";}});p.appendChild(b);});}
+function setPrompt(el,text){el.dataset.text=text;el.textContent=text;const b=el.querySelector(".copy");if(b)b.remove();initCopy();}
+function initEq(){ROOT.querySelectorAll(".eqbox").forEach(box=>{const items=[...box.querySelectorAll("[data-t]")];
+  function hl(t,on){items.forEach(el=>{if(el.dataset.t===t)el.classList.toggle("hl",on);});}
+  items.forEach(el=>{el.addEventListener("mouseenter",()=>hl(el.dataset.t,true));el.addEventListener("mouseleave",()=>hl(el.dataset.t,false));
+    el.addEventListener("click",()=>{const on=!el.classList.contains("hl");items.forEach(o=>o.classList.remove("hl"));hl(el.dataset.t,on);});});});}
+function makeTabs(id,labels,onPick,init){const box=$(id);box.setAttribute("role","tablist");const bs=labels.map((t,i)=>{const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=t;b.setAttribute("aria-selected",i===init?"true":"false");
+  b.addEventListener("click",()=>{bs.forEach(o=>o.setAttribute("aria-selected",o===b?"true":"false"));onPick(i);});box.appendChild(b);return b;});onPick(init);return bs;}
+function buildQuiz(boxId,QUIZ){const box=$(boxId);const L="ABCDE";
+  QUIZ.forEach((qq,i)=>{const d=document.createElement("div");d.className="qcard";
+    d.innerHTML='<span class="qn">Question '+(i+1)+'</span><p class="qt">'+qq.q+'</p><div class="opts">'+qq.o.map((t,j)=>'<button type="button" class="opt" data-j="'+j+'"><span class="l">'+L[j]+'</span><span>'+t+'</span></button>').join("")+
+      '</div><div class="explain" hidden><p class="ansline">Answer: '+L[qq.a]+'. '+qq.o[qq.a]+'</p><ol>'+qq.s.map(x=>'<li>'+x+'</li>').join("")+'</ol></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{if(d.dataset.done)return;d.dataset.done="1";const j=+b.dataset.j;
+      d.querySelectorAll(".opt").forEach(o=>{const k=+o.dataset.j;if(k===qq.a)o.classList.add("correct");else if(k===j)o.classList.add("incorrect");});
+      d.querySelector(".explain").hidden=false;}));
+    box.appendChild(d);});}
+function sorter(boxId,items,choices){const box=$(boxId);
+  items.forEach(it=>{const d=document.createElement("div");d.className="fc";
+    d.innerHTML='<p class="q">'+it.t+'</p><div class="pick">'+choices.map((c,j)=>'<button type="button" data-j="'+j+'">'+c+'</button>').join("")+'</div><p class="fb" hidden></p>';
+    d.querySelectorAll(".pick button").forEach(b=>b.addEventListener("click",()=>{const j=+b.dataset.j;const ok=j===it.a;d.classList.toggle("right",ok);d.classList.toggle("wrong",!ok);
+      const fb=d.querySelector(".fb");fb.hidden=false;fb.innerHTML=(ok?'<b class="ok">Right.</b> ':'<b class="no">Not quite, it is '+choices[it.a]+'.</b> ')+it.why;}));
+    box.appendChild(d);});}
+function initPage(redraw){initEq();initCopy();redraw=redraw||function(){};
+  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(redraw,120);});
+  const slides=[...ROOT.querySelectorAll(".slide")];let cur=0;
+  function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle("current",k===cur));$("pCount").textContent=(cur+1)+" / "+slides.length;window.scrollTo(0,0);redraw();}
+  function setPresent(on){document.body.classList.toggle("presenting",on);$("presentBtn").textContent=on?"Exit presenting":"Present";if(on)go(cur);else{slides.forEach(s=>s.classList.remove("current"));redraw();}}
+  $("presentBtn").addEventListener("click",()=>setPresent(!document.body.classList.contains("presenting")));
+  $("pPrev").addEventListener("click",()=>go(cur-1));$("pNext").addEventListener("click",()=>go(cur+1));$("pExit").addEventListener("click",()=>setPresent(false));
+  document.addEventListener("keydown",e=>{if(!ROOT.classList.contains("on")||!document.body.classList.contains("presenting"))return;if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+    if(e.key==="ArrowRight"||e.key==="PageDown"){go(cur+1);e.preventDefault();}else if(e.key==="ArrowLeft"||e.key==="PageUp"){go(cur-1);e.preventDefault();}else if(e.key==="Escape")setPresent(false);});
+  ROOT.addEventListener("viewshown",()=>{slides.forEach(s=>s.classList.remove("current"));$("presentBtn").textContent="Present";redraw();});
+  redraw();}
+const SURVEY=`id,college,year,study_hours,sleep_hours,uses_ai,gpa
+1,Science,2,14,7,yes,3.4
+2,Law,3,10,6,no,3.1
+3,Arts,1,8,8,yes,2.9
+4,Science,4,20,6,no,3.7
+5,Business,2,12,7,yes,3.2
+6,Law,1,9,5,no,2.6
+7,Arts,3,15,7,yes,3.5
+8,Business,4,11,6,no,3.0
+9,Science,1,16,8,yes,3.3
+10,Law,2,13,7,yes,3.4
+11,Arts,4,7,6,no,2.7
+12,Business,3,18,7,yes,3.6
+13,Science,3,,7,no,3.2
+14,Law,4,12,6,yes,3.1
+15,Arts,2,10,9,no,3.0
+16,Business,1,6,5,yes,2.5
+17,Science,2,22,7,no,3.8
+18,Law,3,14,8,yes,3.3
+19,Arts,1,90,7,no,2.8
+20,Business,2,13,6,yes,3.2`;
+const ROWS=SURVEY.trim().split("\n").slice(1).map(l=>{const c=l.split(",");return {id:+c[0],college:c[1],year:+c[2],study:c[3]===""?null:+c[3],sleep:+c[4],ai:c[5],gpa:+c[6]};});
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const median=a=>{const b=[...a].sort((x,y)=>x-y);const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;};
+function correl(x,y){const mx=mean(x),my=mean(y);let sxy=0,sxx=0,syy=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2;syy+=(y[i]-my)**2;});return sxy/Math.sqrt(sxx*syy);}
+
+initPage();
+})();
+(function(){const VID="s1";const ROOT=document.getElementById("v-"+VID);
+
+function $(id){return document.getElementById(VID+"-"+id);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fm(v,d){d=d===undefined?2:d;return (v<0?"−":"")+Math.abs(v).toFixed(d);}
+function initCopy(){ROOT.querySelectorAll(".prompt").forEach(p=>{if(p.querySelector(".copy"))return;const b=document.createElement("button");b.type="button";b.className="copy";b.textContent="Copy";
+  b.addEventListener("click",()=>{const t=p.dataset.text||[...p.childNodes].filter(n=>n!==b).map(n=>n.textContent).join("");
+    const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400);};
+    try{navigator.clipboard.writeText(t.trim()).then(done,()=>{b.textContent="Select and copy";});}catch(e){b.textContent="Select and copy";}});p.appendChild(b);});}
+function setPrompt(el,text){el.dataset.text=text;el.textContent=text;const b=el.querySelector(".copy");if(b)b.remove();initCopy();}
+function initEq(){ROOT.querySelectorAll(".eqbox").forEach(box=>{const items=[...box.querySelectorAll("[data-t]")];
+  function hl(t,on){items.forEach(el=>{if(el.dataset.t===t)el.classList.toggle("hl",on);});}
+  items.forEach(el=>{el.addEventListener("mouseenter",()=>hl(el.dataset.t,true));el.addEventListener("mouseleave",()=>hl(el.dataset.t,false));
+    el.addEventListener("click",()=>{const on=!el.classList.contains("hl");items.forEach(o=>o.classList.remove("hl"));hl(el.dataset.t,on);});});});}
+function makeTabs(id,labels,onPick,init){const box=$(id);box.setAttribute("role","tablist");const bs=labels.map((t,i)=>{const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=t;b.setAttribute("aria-selected",i===init?"true":"false");
+  b.addEventListener("click",()=>{bs.forEach(o=>o.setAttribute("aria-selected",o===b?"true":"false"));onPick(i);});box.appendChild(b);return b;});onPick(init);return bs;}
+function buildQuiz(boxId,QUIZ){const box=$(boxId);const L="ABCDE";
+  QUIZ.forEach((qq,i)=>{const d=document.createElement("div");d.className="qcard";
+    d.innerHTML='<span class="qn">Question '+(i+1)+'</span><p class="qt">'+qq.q+'</p><div class="opts">'+qq.o.map((t,j)=>'<button type="button" class="opt" data-j="'+j+'"><span class="l">'+L[j]+'</span><span>'+t+'</span></button>').join("")+
+      '</div><div class="explain" hidden><p class="ansline">Answer: '+L[qq.a]+'. '+qq.o[qq.a]+'</p><ol>'+qq.s.map(x=>'<li>'+x+'</li>').join("")+'</ol></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{if(d.dataset.done)return;d.dataset.done="1";const j=+b.dataset.j;
+      d.querySelectorAll(".opt").forEach(o=>{const k=+o.dataset.j;if(k===qq.a)o.classList.add("correct");else if(k===j)o.classList.add("incorrect");});
+      d.querySelector(".explain").hidden=false;}));
+    box.appendChild(d);});}
+function sorter(boxId,items,choices){const box=$(boxId);
+  items.forEach(it=>{const d=document.createElement("div");d.className="fc";
+    d.innerHTML='<p class="q">'+it.t+'</p><div class="pick">'+choices.map((c,j)=>'<button type="button" data-j="'+j+'">'+c+'</button>').join("")+'</div><p class="fb" hidden></p>';
+    d.querySelectorAll(".pick button").forEach(b=>b.addEventListener("click",()=>{const j=+b.dataset.j;const ok=j===it.a;d.classList.toggle("right",ok);d.classList.toggle("wrong",!ok);
+      const fb=d.querySelector(".fb");fb.hidden=false;fb.innerHTML=(ok?'<b class="ok">Right.</b> ':'<b class="no">Not quite, it is '+choices[it.a]+'.</b> ')+it.why;}));
+    box.appendChild(d);});}
+function initPage(redraw){initEq();initCopy();redraw=redraw||function(){};
+  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(redraw,120);});
+  const slides=[...ROOT.querySelectorAll(".slide")];let cur=0;
+  function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle("current",k===cur));$("pCount").textContent=(cur+1)+" / "+slides.length;window.scrollTo(0,0);redraw();}
+  function setPresent(on){document.body.classList.toggle("presenting",on);$("presentBtn").textContent=on?"Exit presenting":"Present";if(on)go(cur);else{slides.forEach(s=>s.classList.remove("current"));redraw();}}
+  $("presentBtn").addEventListener("click",()=>setPresent(!document.body.classList.contains("presenting")));
+  $("pPrev").addEventListener("click",()=>go(cur-1));$("pNext").addEventListener("click",()=>go(cur+1));$("pExit").addEventListener("click",()=>setPresent(false));
+  document.addEventListener("keydown",e=>{if(!ROOT.classList.contains("on")||!document.body.classList.contains("presenting"))return;if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+    if(e.key==="ArrowRight"||e.key==="PageDown"){go(cur+1);e.preventDefault();}else if(e.key==="ArrowLeft"||e.key==="PageUp"){go(cur-1);e.preventDefault();}else if(e.key==="Escape")setPresent(false);});
+  ROOT.addEventListener("viewshown",()=>{slides.forEach(s=>s.classList.remove("current"));$("presentBtn").textContent="Present";redraw();});
+  redraw();}
+const SURVEY=`id,college,year,study_hours,sleep_hours,uses_ai,gpa
+1,Science,2,14,7,yes,3.4
+2,Law,3,10,6,no,3.1
+3,Arts,1,8,8,yes,2.9
+4,Science,4,20,6,no,3.7
+5,Business,2,12,7,yes,3.2
+6,Law,1,9,5,no,2.6
+7,Arts,3,15,7,yes,3.5
+8,Business,4,11,6,no,3.0
+9,Science,1,16,8,yes,3.3
+10,Law,2,13,7,yes,3.4
+11,Arts,4,7,6,no,2.7
+12,Business,3,18,7,yes,3.6
+13,Science,3,,7,no,3.2
+14,Law,4,12,6,yes,3.1
+15,Arts,2,10,9,no,3.0
+16,Business,1,6,5,yes,2.5
+17,Science,2,22,7,no,3.8
+18,Law,3,14,8,yes,3.3
+19,Arts,1,90,7,no,2.8
+20,Business,2,13,6,yes,3.2`;
+const ROWS=SURVEY.trim().split("\n").slice(1).map(l=>{const c=l.split(",");return {id:+c[0],college:c[1],year:+c[2],study:c[3]===""?null:+c[3],sleep:+c[4],ai:c[5],gpa:+c[6]};});
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const median=a=>{const b=[...a].sort((x,y)=>x-y);const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;};
+function correl(x,y){const mx=mean(x),my=mean(y);let sxy=0,sxx=0,syy=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2;syy+=(y[i]-my)**2;});return sxy/Math.sqrt(sxx*syy);}
+
+
+(function(){const bs=[...$("poll").querySelectorAll("button")];
+ bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(o=>o.setAttribute("aria-pressed",o===b?"true":"false"));
+  $("pollMsg").textContent=(b.dataset.v==="2"?"Right. ":"The best answer is C. ")+"A precise number can still be invented, and a chatbot is not a citable source. Kuwait University's GenAI policy also says not to cite GenAI as a source and to verify what it gives you. Option D throws away a useful tool: the assistant can help you find and read the official report.";}));})();
+const W=[["anxiety",.34],["satisfaction",.24],["stress",.18],["engagement",.12],["confidence",.08],["fatigue",.04]];
+function probs(T){const a=W.map(w=>Math.pow(w[1],1/T));const s=a.reduce((x,y)=>x+y,0);return a.map(v=>v/s);}
+function drawT(){const T=+$("tT").value;$("tV").textContent=T.toFixed(1);const p=probs(T);
+ $("tBars").innerHTML=W.map((w,i)=>'<div class="bar"><span>'+w[0]+'</span><span><i style="width:'+(p[i]*100).toFixed(1)+'%"></i></span><span class="n">'+p[i].toFixed(2)+'</span></div>').join("");}
+$("tT").addEventListener("input",drawT);
+$("tSample").addEventListener("click",()=>{const p=probs(+$("tT").value);const out=[];for(let k=0;k<10;k++){let r=Math.random(),i=0;while(i<p.length-1&&r>p[i]){r-=p[i];i++;}out.push(W[i][0]);}
+ const uniq=new Set(out).size;$("tOut").textContent="Sampled: "+out.join(", ")+". That is "+uniq+" different word"+(uniq>1?"s":"")+" in 10 tries.";});
+sorter("myths",[
+ {t:"It looks up facts in a database before answering.",a:1,why:"Without a search or file tool, it generates text from patterns learned in training. That is why it can state a wrong fact fluently."},
+ {t:"It can produce a reference that looks real but does not exist.",a:0,why:"A 2023 study in Scientific Reports found that 55% of the references GPT-3.5 produced and 18% of those from GPT-4 were fabricated (Walters and Wilder)."},
+ {t:"If it sounds confident, it is probably right.",a:1,why:"Fluency and confidence come from how it writes, not from checking. Confident and wrong is common."},
+ {t:"The same prompt can give a different answer each time.",a:0,why:"The model samples the next word from probabilities, as the temperature demo shows."},
+ {t:"It knows about events after its training, even with web search off.",a:1,why:"Its knowledge stops at its training date. With web search on, it can read newer pages, which you should still check."},
+ {t:"It can run a real statistical analysis on a file you upload.",a:0,why:"Both Claude and ChatGPT can write and run analysis code on an uploaded spreadsheet. The numbers still need a spot check."}
+],["Fact","Myth"]);
+buildQuiz("quiz",[
+ {q:"You ask ChatGPT the same question twice and get two different answers. What is the most likely reason?",o:["It searched different websites each time","It picks each next word partly by chance from the likely options","The first answer was wrong and it corrected itself","Your account settings changed between the two questions"],a:1,
+  s:["Without a search tool, nothing was looked up, so A does not explain it.","The model samples each next word from a list of likely words, so two runs can take different paths.","A different answer is not a correction. Either answer could be right or wrong, so check both."]},
+ {q:"Which task suits an AI assistant better than a search engine?",o:["Finding the official PDF of a 2022 ministerial decision","Explaining a statistical test in plain words for your methods section","Checking today's exchange rate with web search turned off","Listing every paper that cites a given study"],a:1,
+  s:["Options A and D need records that exist, which search engines and citation databases are built to find.","Option C needs live data, which the model does not have without search.","Explaining a concept in plain words is a strength of an assistant, and you can still check the explanation against a textbook."]}
+]);
+initPage(drawT);
+
+})();
+(function(){const VID="s2";const ROOT=document.getElementById("v-"+VID);
+
+function $(id){return document.getElementById(VID+"-"+id);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fm(v,d){d=d===undefined?2:d;return (v<0?"−":"")+Math.abs(v).toFixed(d);}
+function initCopy(){ROOT.querySelectorAll(".prompt").forEach(p=>{if(p.querySelector(".copy"))return;const b=document.createElement("button");b.type="button";b.className="copy";b.textContent="Copy";
+  b.addEventListener("click",()=>{const t=p.dataset.text||[...p.childNodes].filter(n=>n!==b).map(n=>n.textContent).join("");
+    const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400);};
+    try{navigator.clipboard.writeText(t.trim()).then(done,()=>{b.textContent="Select and copy";});}catch(e){b.textContent="Select and copy";}});p.appendChild(b);});}
+function setPrompt(el,text){el.dataset.text=text;el.textContent=text;const b=el.querySelector(".copy");if(b)b.remove();initCopy();}
+function initEq(){ROOT.querySelectorAll(".eqbox").forEach(box=>{const items=[...box.querySelectorAll("[data-t]")];
+  function hl(t,on){items.forEach(el=>{if(el.dataset.t===t)el.classList.toggle("hl",on);});}
+  items.forEach(el=>{el.addEventListener("mouseenter",()=>hl(el.dataset.t,true));el.addEventListener("mouseleave",()=>hl(el.dataset.t,false));
+    el.addEventListener("click",()=>{const on=!el.classList.contains("hl");items.forEach(o=>o.classList.remove("hl"));hl(el.dataset.t,on);});});});}
+function makeTabs(id,labels,onPick,init){const box=$(id);box.setAttribute("role","tablist");const bs=labels.map((t,i)=>{const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=t;b.setAttribute("aria-selected",i===init?"true":"false");
+  b.addEventListener("click",()=>{bs.forEach(o=>o.setAttribute("aria-selected",o===b?"true":"false"));onPick(i);});box.appendChild(b);return b;});onPick(init);return bs;}
+function buildQuiz(boxId,QUIZ){const box=$(boxId);const L="ABCDE";
+  QUIZ.forEach((qq,i)=>{const d=document.createElement("div");d.className="qcard";
+    d.innerHTML='<span class="qn">Question '+(i+1)+'</span><p class="qt">'+qq.q+'</p><div class="opts">'+qq.o.map((t,j)=>'<button type="button" class="opt" data-j="'+j+'"><span class="l">'+L[j]+'</span><span>'+t+'</span></button>').join("")+
+      '</div><div class="explain" hidden><p class="ansline">Answer: '+L[qq.a]+'. '+qq.o[qq.a]+'</p><ol>'+qq.s.map(x=>'<li>'+x+'</li>').join("")+'</ol></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{if(d.dataset.done)return;d.dataset.done="1";const j=+b.dataset.j;
+      d.querySelectorAll(".opt").forEach(o=>{const k=+o.dataset.j;if(k===qq.a)o.classList.add("correct");else if(k===j)o.classList.add("incorrect");});
+      d.querySelector(".explain").hidden=false;}));
+    box.appendChild(d);});}
+function sorter(boxId,items,choices){const box=$(boxId);
+  items.forEach(it=>{const d=document.createElement("div");d.className="fc";
+    d.innerHTML='<p class="q">'+it.t+'</p><div class="pick">'+choices.map((c,j)=>'<button type="button" data-j="'+j+'">'+c+'</button>').join("")+'</div><p class="fb" hidden></p>';
+    d.querySelectorAll(".pick button").forEach(b=>b.addEventListener("click",()=>{const j=+b.dataset.j;const ok=j===it.a;d.classList.toggle("right",ok);d.classList.toggle("wrong",!ok);
+      const fb=d.querySelector(".fb");fb.hidden=false;fb.innerHTML=(ok?'<b class="ok">Right.</b> ':'<b class="no">Not quite, it is '+choices[it.a]+'.</b> ')+it.why;}));
+    box.appendChild(d);});}
+function initPage(redraw){initEq();initCopy();redraw=redraw||function(){};
+  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(redraw,120);});
+  const slides=[...ROOT.querySelectorAll(".slide")];let cur=0;
+  function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle("current",k===cur));$("pCount").textContent=(cur+1)+" / "+slides.length;window.scrollTo(0,0);redraw();}
+  function setPresent(on){document.body.classList.toggle("presenting",on);$("presentBtn").textContent=on?"Exit presenting":"Present";if(on)go(cur);else{slides.forEach(s=>s.classList.remove("current"));redraw();}}
+  $("presentBtn").addEventListener("click",()=>setPresent(!document.body.classList.contains("presenting")));
+  $("pPrev").addEventListener("click",()=>go(cur-1));$("pNext").addEventListener("click",()=>go(cur+1));$("pExit").addEventListener("click",()=>setPresent(false));
+  document.addEventListener("keydown",e=>{if(!ROOT.classList.contains("on")||!document.body.classList.contains("presenting"))return;if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+    if(e.key==="ArrowRight"||e.key==="PageDown"){go(cur+1);e.preventDefault();}else if(e.key==="ArrowLeft"||e.key==="PageUp"){go(cur-1);e.preventDefault();}else if(e.key==="Escape")setPresent(false);});
+  ROOT.addEventListener("viewshown",()=>{slides.forEach(s=>s.classList.remove("current"));$("presentBtn").textContent="Present";redraw();});
+  redraw();}
+const SURVEY=`id,college,year,study_hours,sleep_hours,uses_ai,gpa
+1,Science,2,14,7,yes,3.4
+2,Law,3,10,6,no,3.1
+3,Arts,1,8,8,yes,2.9
+4,Science,4,20,6,no,3.7
+5,Business,2,12,7,yes,3.2
+6,Law,1,9,5,no,2.6
+7,Arts,3,15,7,yes,3.5
+8,Business,4,11,6,no,3.0
+9,Science,1,16,8,yes,3.3
+10,Law,2,13,7,yes,3.4
+11,Arts,4,7,6,no,2.7
+12,Business,3,18,7,yes,3.6
+13,Science,3,,7,no,3.2
+14,Law,4,12,6,yes,3.1
+15,Arts,2,10,9,no,3.0
+16,Business,1,6,5,yes,2.5
+17,Science,2,22,7,no,3.8
+18,Law,3,14,8,yes,3.3
+19,Arts,1,90,7,no,2.8
+20,Business,2,13,6,yes,3.2`;
+const ROWS=SURVEY.trim().split("\n").slice(1).map(l=>{const c=l.split(",");return {id:+c[0],college:c[1],year:+c[2],study:c[3]===""?null:+c[3],sleep:+c[4],ai:c[5],gpa:+c[6]};});
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const median=a=>{const b=[...a].sort((x,y)=>x-y);const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;};
+function correl(x,y){const mx=mean(x),my=mean(y);let sxy=0,sxx=0,syy=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2;syy+=(y[i]-my)**2;});return sxy/Math.sqrt(sxx*syy);}
+
+
+const ST=[
+ {k:"Stage 1",n:"Idea",does:"Brainstorm angles, narrow a broad interest, test feasibility, play a skeptical supervisor.",field:"Education",p:"I want to study how first-year students at Kuwait University use generative AI for studying. Suggest 10 research questions, from practical to theoretical, then pick the 3 most feasible for one semester with no budget.",w:"Generic ideas that ignore local context, and claims that a gap exists. Check the literature yourself."},
+ {k:"Stage 2",n:"Literature",does:"Find sources with search on, summarize PDFs you upload, compare papers in a table.",field:"Health",p:"Summarize this paper for a non-specialist in a table: research question, method, sample size, main findings, limitations. Give the page number for each item, and write 'not stated' if something is missing.",w:"Invented references and summaries that misstate a paper. Open the source before you cite it."},
+ {k:"Stage 3",n:"Method",does:"Critique a design, suggest validated instruments, draft survey items, plan sample size questions for a statistician.",field:"Social science",p:"Act as a methods reviewer. Here is my plan for a survey on social media use and news trust among adults in Kuwait: [paste]. List threats to validity and one fix for each.",w:"Suggested instruments or scales that do not exist. Check each one in the literature."},
+ {k:"Stage 4",n:"Data",does:"Clean and describe data, run tests, draw charts, explain results in plain words.",field:"Health",p:"Here is anonymized clinic data. Describe each column, flag missing values and outliers, and ask me how to handle them before running any test.",w:"Silent choices about outliers and missing values. Never upload identifiable data."},
+ {k:"Stage 5",n:"Writing",does:"Outline, edit for clarity, translate a first draft, give reviewer-style feedback, adapt for a lay audience.",field:"Sharia and law",p:"Act as a journal reviewer. Give me 3 specific weaknesses in the argument of this paragraph on Sharia-compliant contract terms. Do not rewrite it.",w:"Lost voice, added claims, and policy limits. Disclose your use."}];
+(function(){const box=$("stages");const bs=ST.map((st,i)=>{const b=document.createElement("button");b.type="button";b.className="stage";b.innerHTML='<span class="k">'+st.k+'</span><span class="n">'+st.n+'</span>';
+ b.addEventListener("click",()=>pick(i));box.appendChild(b);return b;});
+ function pick(i){bs.forEach((b,k)=>b.setAttribute("aria-selected",k===i?"true":"false"));const st=ST[i];
+  $("stageView").innerHTML='<p><b>What AI does well:</b> '+st.does+'</p><p style="margin-top:8px"><b>Example from '+st.field+':</b></p><div class="prompt">'+esc(st.p)+'</div><div class="watch"><b>Watch out for:</b> '+st.w+'</div>';initCopy();}
+ pick(0);})();
+const FIELDS=[
+ {n:"Health",pop:"adults with type 2 diabetes",issue:"medication adherence",set:"primary care clinics in Kuwait",fac:"age group"},
+ {n:"Social science",pop:"university students",issue:"trust in news found on social media",set:"Kuwait",fac:"daily hours on social media"},
+ {n:"Sharia and law",pop:"customers of Islamic banks",issue:"understanding of Sharia-compliant contract terms",set:"Kuwait",fac:"level of education"},
+ {n:"Education",pop:"first-year undergraduates",issue:"use of generative AI for studying",set:"Kuwait University",fac:"college"}];
+let design=0;
+function fillField(i){const f=FIELDS[i];$("qPop").value=f.pop;$("qIssue").value=f.issue;$("qSet").value=f.set;$("qFac").value=f.fac;buildQ();}
+function buildQ(){const p=$("qPop").value.trim()||"[population]",is=$("qIssue").value.trim()||"[topic]",se=$("qSet").value.trim()||"[setting]",fa=$("qFac").value.trim()||"[factor]";
+ const q=[ "What is the level of "+is+" among "+p+" in "+se+"?",
+  "How does "+is+" among "+p+" in "+se+" differ by "+fa+"?",
+  "Is there a relationship between "+fa+" and "+is+" among "+p+" in "+se+"?"][design];
+ $("qOut").textContent=q;
+ setPrompt($("qPrompt"),"I am a researcher planning a study. My draft research question is: \""+q+"\"\nAct as a skeptical thesis supervisor. Tell me whether the question is clear, measurable and feasible in one semester without funding. Give me the 3 strongest objections and a sharper version of the question. Do not invent references.");}
+makeTabs("fieldTabs",FIELDS.map(f=>f.n),fillField,0);
+makeTabs("designTabs",["Describe a level","Compare groups","Look for a relationship"],i=>{design=i;buildQ();},0);
+["qPop","qIssue","qSet","qFac"].forEach(id=>$(id).addEventListener("input",buildQ));
+sorter("cites",[
+ {t:"Walters, W. H., &amp; Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. <i>Scientific Reports, 13</i>, 14045. https://doi.org/10.1038/s41598-023-41032-5",a:0,why:"Title, authors, year, journal and DOI all match the published paper."},
+ {t:"Walters, W. H., &amp; Wilder, E. I. (2021). Fabrication and errors in the bibliographic citations generated by ChatGPT. <i>Nature, 597</i>, 14045.",a:1,why:"The paper exists, but the year and journal are wrong. It was published in Scientific Reports in 2023. Errors like this were common in the study itself."},
+ {t:"Walters and Wilder (2023) showed that GPT-4 never fabricates citations.",a:2,why:"The paper is real but says the opposite: 18% of GPT-4's citations were fabricated. Always check that the source says what the AI claims."},
+ {t:"Al-Sabah, N., &amp; Rahman, K. (2022). Generative AI adoption among Gulf university students. <i>Journal of Gulf Educational Technology, 9</i>(2), 101 to 118. https://doi.org/10.5555/jget.2022.092",a:3,why:"We invented this one for the exercise. Nothing matches in Google Scholar and the DOI does not resolve. A plausible title, believable names and a regional journal are exactly what fabricated references look like."}
+],["Real and correct","Real, wrong details","Real, wrong claim","Not found"]);
+const DS=[
+ {t:"Sample: 40 students from one class taught by the researcher",bad:1,why:"One class is not representative, and students may answer to please their teacher."},
+ {t:"Grades: students type their own GPA into the survey",bad:1,why:"Self-reported GPA is often inaccurate. Use records with consent, or say so as a limitation."},
+ {t:"Pilot the questionnaire with 5 students first",bad:0,why:"Piloting is good practice."},
+ {t:"Conclusion: if AI users have higher GPAs, AI use causes higher grades",bad:1,why:"A survey shows association, not cause. Stronger students may simply use AI more."},
+ {t:"Compare students who use AI weekly with those who do not",bad:0,why:"A reasonable comparison, if the groups are defined clearly."},
+ {t:"Store the answers with names in a shared Google Sheet",bad:1,why:"Identifiable data in a shared file is a privacy risk. Collect anonymously or store codes, not names."}];
+(function(){const box=$("design");const bs=DS.map((d,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.textContent=d.t;
+ b.addEventListener("click",()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true"));box.appendChild(b);return b;});
+ $("dCheck").addEventListener("click",()=>{let hit=0,miss=0,fa=0;bs.forEach((b,i)=>{const on=b.getAttribute("aria-pressed")==="true";const d=DS[i];
+  b.style.borderColor=d.bad?"var(--bad)":"var(--good)";b.style.background=d.bad?"var(--bad-soft)":"var(--good-soft)";b.innerHTML='<b>'+(d.bad?"Problem":"Fine")+(on===!!d.bad?"":" (you "+(on?"flagged":"missed")+" it)")+':</b> '+esc(d.t)+'<br><span class="note">'+d.why+'</span>';
+  if(d.bad&&on)hit++;if(d.bad&&!on)miss++;if(!d.bad&&on)fa++;});
+  $("dOut").textContent="You found "+hit+" of 4 problems"+(fa?", and flagged "+fa+" fine statement"+(fa>1?"s":""):"")+". Now ask the AI the same question with the prompt below and compare its review with yours.";});})();
+function drawD(){const keep=$("keepOut").checked;const rows=ROWS.filter(r=>r.study!==null&&(keep||r.id!==19));const h=rows.map(r=>r.study);
+ $("dStats").innerHTML='<div class="stat"><div class="k">Mean study hours</div><div class="big">'+mean(h).toFixed(1)+'</div></div><div class="stat"><div class="k">Median study hours</div><div class="big">'+median(h).toFixed(1)+'</div></div><div class="stat"><div class="k">Students counted</div><div class="big">'+h.length+'</div></div>';
+ const cols=["Science","Law","Arts","Business"];const ms=cols.map(c=>{const v=rows.filter(r=>r.college===c).map(r=>r.study);return mean(v);});const mx=Math.max(...ms,1);
+ $("dBars").innerHTML=cols.map((c,i)=>'<div class="bar"><span>'+c+'</span><span><i style="width:'+(ms[i]/mx*100).toFixed(1)+'%"></i></span><span class="n">'+ms[i].toFixed(1)+'</span></div>').join("");
+ $("dMsg").textContent=keep?"With student 19, Arts looks like the hardest-working college. Student 13 has no study hours, so 19 students are counted. Untick the box to see what one typo does.":"Without student 19, Arts drops to the lowest. One value changed the story, which is why you ask the tool to flag outliers and tell you what it did with them.";}
+$("keepOut").addEventListener("change",drawD);
+sorter("edits",[
+ {t:"<span class='note'>Original:</span> The results shows that most of students uses AI tools for summarize readings.<br><span class='note'>AI edit:</span> The results show that most students use AI tools to summarize readings.",a:0,why:"Grammar only. The meaning is unchanged."},
+ {t:"<span class='note'>Original:</span> Participants reported moderate trust in AI answers.<br><span class='note'>AI edit:</span> Participants reported moderate trust in AI answers, consistent with prior studies (Smith, 2021).",a:1,why:"The edit added a citation you never read. It may not exist or may not say this."},
+ {t:"<span class='note'>Original:</span> We found a weak relationship between study hours and AI use.<br><span class='note'>AI edit:</span> We found a clear link showing that AI use drives study habits.",a:1,why:"The edit changed weak to clear and turned a relationship into a cause. That changes your finding."}
+],["Keep","Reject"]);
+buildQuiz("quiz",[
+ {q:"An AI analysis reports that students study 16.8 hours a week on average, but the median is 13. What should you ask the tool first?",o:["Which of the two numbers is correct","Whether any extreme or impossible values are pulling the average up","To collect a bigger sample","To always report the median instead"],a:1,
+  s:["Both numbers can be correct at the same time, so A misses the point.","A large gap between the average and the middle value is a sign of an outlier or a typo.","Here it is student 19's 90 hours. Find out why before deciding what to report."]},
+ {q:"An AI gives you a reference with a believable title, real-sounding authors and a DOI. What do you do?",o:["Cite it, since it has a DOI","Ask the AI whether it is real","Search the title in Google Scholar or the library and open the DOI","Replace it with a different AI reference"],a:2,
+  s:["A DOI can be invented as easily as a title.","Asking the same AI is not a check, since it may confirm its own mistake.","Only the source itself confirms the reference and what it says."]}
+]);
+initPage(drawD);
+
+})();
+(function(){const VID="s3";const ROOT=document.getElementById("v-"+VID);
+
+function $(id){return document.getElementById(VID+"-"+id);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fm(v,d){d=d===undefined?2:d;return (v<0?"−":"")+Math.abs(v).toFixed(d);}
+function initCopy(){ROOT.querySelectorAll(".prompt").forEach(p=>{if(p.querySelector(".copy"))return;const b=document.createElement("button");b.type="button";b.className="copy";b.textContent="Copy";
+  b.addEventListener("click",()=>{const t=p.dataset.text||[...p.childNodes].filter(n=>n!==b).map(n=>n.textContent).join("");
+    const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400);};
+    try{navigator.clipboard.writeText(t.trim()).then(done,()=>{b.textContent="Select and copy";});}catch(e){b.textContent="Select and copy";}});p.appendChild(b);});}
+function setPrompt(el,text){el.dataset.text=text;el.textContent=text;const b=el.querySelector(".copy");if(b)b.remove();initCopy();}
+function initEq(){ROOT.querySelectorAll(".eqbox").forEach(box=>{const items=[...box.querySelectorAll("[data-t]")];
+  function hl(t,on){items.forEach(el=>{if(el.dataset.t===t)el.classList.toggle("hl",on);});}
+  items.forEach(el=>{el.addEventListener("mouseenter",()=>hl(el.dataset.t,true));el.addEventListener("mouseleave",()=>hl(el.dataset.t,false));
+    el.addEventListener("click",()=>{const on=!el.classList.contains("hl");items.forEach(o=>o.classList.remove("hl"));hl(el.dataset.t,on);});});});}
+function makeTabs(id,labels,onPick,init){const box=$(id);box.setAttribute("role","tablist");const bs=labels.map((t,i)=>{const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=t;b.setAttribute("aria-selected",i===init?"true":"false");
+  b.addEventListener("click",()=>{bs.forEach(o=>o.setAttribute("aria-selected",o===b?"true":"false"));onPick(i);});box.appendChild(b);return b;});onPick(init);return bs;}
+function buildQuiz(boxId,QUIZ){const box=$(boxId);const L="ABCDE";
+  QUIZ.forEach((qq,i)=>{const d=document.createElement("div");d.className="qcard";
+    d.innerHTML='<span class="qn">Question '+(i+1)+'</span><p class="qt">'+qq.q+'</p><div class="opts">'+qq.o.map((t,j)=>'<button type="button" class="opt" data-j="'+j+'"><span class="l">'+L[j]+'</span><span>'+t+'</span></button>').join("")+
+      '</div><div class="explain" hidden><p class="ansline">Answer: '+L[qq.a]+'. '+qq.o[qq.a]+'</p><ol>'+qq.s.map(x=>'<li>'+x+'</li>').join("")+'</ol></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{if(d.dataset.done)return;d.dataset.done="1";const j=+b.dataset.j;
+      d.querySelectorAll(".opt").forEach(o=>{const k=+o.dataset.j;if(k===qq.a)o.classList.add("correct");else if(k===j)o.classList.add("incorrect");});
+      d.querySelector(".explain").hidden=false;}));
+    box.appendChild(d);});}
+function sorter(boxId,items,choices){const box=$(boxId);
+  items.forEach(it=>{const d=document.createElement("div");d.className="fc";
+    d.innerHTML='<p class="q">'+it.t+'</p><div class="pick">'+choices.map((c,j)=>'<button type="button" data-j="'+j+'">'+c+'</button>').join("")+'</div><p class="fb" hidden></p>';
+    d.querySelectorAll(".pick button").forEach(b=>b.addEventListener("click",()=>{const j=+b.dataset.j;const ok=j===it.a;d.classList.toggle("right",ok);d.classList.toggle("wrong",!ok);
+      const fb=d.querySelector(".fb");fb.hidden=false;fb.innerHTML=(ok?'<b class="ok">Right.</b> ':'<b class="no">Not quite, it is '+choices[it.a]+'.</b> ')+it.why;}));
+    box.appendChild(d);});}
+function initPage(redraw){initEq();initCopy();redraw=redraw||function(){};
+  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(redraw,120);});
+  const slides=[...ROOT.querySelectorAll(".slide")];let cur=0;
+  function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle("current",k===cur));$("pCount").textContent=(cur+1)+" / "+slides.length;window.scrollTo(0,0);redraw();}
+  function setPresent(on){document.body.classList.toggle("presenting",on);$("presentBtn").textContent=on?"Exit presenting":"Present";if(on)go(cur);else{slides.forEach(s=>s.classList.remove("current"));redraw();}}
+  $("presentBtn").addEventListener("click",()=>setPresent(!document.body.classList.contains("presenting")));
+  $("pPrev").addEventListener("click",()=>go(cur-1));$("pNext").addEventListener("click",()=>go(cur+1));$("pExit").addEventListener("click",()=>setPresent(false));
+  document.addEventListener("keydown",e=>{if(!ROOT.classList.contains("on")||!document.body.classList.contains("presenting"))return;if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+    if(e.key==="ArrowRight"||e.key==="PageDown"){go(cur+1);e.preventDefault();}else if(e.key==="ArrowLeft"||e.key==="PageUp"){go(cur-1);e.preventDefault();}else if(e.key==="Escape")setPresent(false);});
+  ROOT.addEventListener("viewshown",()=>{slides.forEach(s=>s.classList.remove("current"));$("presentBtn").textContent="Present";redraw();});
+  redraw();}
+const SURVEY=`id,college,year,study_hours,sleep_hours,uses_ai,gpa
+1,Science,2,14,7,yes,3.4
+2,Law,3,10,6,no,3.1
+3,Arts,1,8,8,yes,2.9
+4,Science,4,20,6,no,3.7
+5,Business,2,12,7,yes,3.2
+6,Law,1,9,5,no,2.6
+7,Arts,3,15,7,yes,3.5
+8,Business,4,11,6,no,3.0
+9,Science,1,16,8,yes,3.3
+10,Law,2,13,7,yes,3.4
+11,Arts,4,7,6,no,2.7
+12,Business,3,18,7,yes,3.6
+13,Science,3,,7,no,3.2
+14,Law,4,12,6,yes,3.1
+15,Arts,2,10,9,no,3.0
+16,Business,1,6,5,yes,2.5
+17,Science,2,22,7,no,3.8
+18,Law,3,14,8,yes,3.3
+19,Arts,1,90,7,no,2.8
+20,Business,2,13,6,yes,3.2`;
+const ROWS=SURVEY.trim().split("\n").slice(1).map(l=>{const c=l.split(",");return {id:+c[0],college:c[1],year:+c[2],study:c[3]===""?null:+c[3],sleep:+c[4],ai:c[5],gpa:+c[6]};});
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const median=a=>{const b=[...a].sort((x,y)=>x-y);const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;};
+function correl(x,y){const mx=mean(x),my=mean(y);let sxy=0,sxx=0,syy=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2;syy+=(y[i]-my)**2;});return sxy/Math.sqrt(sxx*syy);}
+
+
+const TPL=[
+ {n:"Summarize a paper",who:"I am a PhD student in social science",ctx:"I am building a literature review on social media use and trust in news among young adults",task:"Summarize the attached paper",fmt:"A table with research question, method, sample, main findings and limitations, each with a page number",lim:"Write 'not stated' when something is missing. Do not add information that is not in the paper"},
+ {n:"Draft survey questions",who:"I am a lecturer in the College of Education",ctx:"I am designing a short anonymous survey on how first-year students use generative AI for studying",task:"Draft 10 survey items",fmt:"A numbered list with a 5-point agreement scale for each item, grouped into 3 themes",lim:"Use neutral wording with no leading questions. Tell me if a validated scale already exists for this, but do not invent one"},
+ {n:"Explain a statistical test",who:"I am a master's student in nursing with no statistics background",ctx:"My supervisor asked me to use an independent samples t-test to compare anxiety scores between two wards",task:"Explain what this test does and when it is appropriate",fmt:"Plain language in under 200 words, then a checklist of the assumptions I must check",lim:"Use one simple numerical example. Say clearly if my design might need a different test"},
+ {n:"Translate an abstract",who:"I am a researcher in Sharia and law",ctx:"I need an Arabic version of my English abstract for a regional conference. Readers are legal scholars",task:"Translate the abstract into formal Modern Standard Arabic",fmt:"The translation, then a table of key legal terms with the English term and the Arabic term you chose",lim:"Keep the meaning exact and add nothing. Flag any term with more than one common translation"}];
+const PF=["pWho","pCtx","pTask","pFmt","pLim"];const PN=["Who you are","Context","Task","Format","Limits"];
+function buildP(){const v=PF.map(id=>$(id).value.trim());
+ const txt=[v[0]&&(v[0].replace(/\.$/,"")+"."),v[1]&&(v[1].replace(/\.$/,"")+"."),v[2]&&(v[2].replace(/\.$/,"")+"."),v[3]&&("Format: "+v[3].replace(/\.$/,"")+"."),v[4]&&(v[4].replace(/\.$/,"")+".")].filter(Boolean).join("\n");
+ setPrompt($("pOut"),txt||"Start typing in the boxes.");
+ const ok=v.map(x=>x.length>=8);const n=ok.filter(Boolean).length;
+ $("pMeter").innerHTML='<div class="bar"><span>Strength</span><span><i style="width:'+(n*20)+'%;background:'+(n>=5?"var(--good)":n>=3?"var(--warn)":"var(--bad)")+'"></i></span><span class="n">'+n+' / 5</span></div>';
+ const tips=ok.map((o,i)=>o?null:PN[i]).filter(Boolean);
+ $("pTips").innerHTML=tips.length?tips.map(t=>'<li>Add the <b>'+t.toLowerCase()+'</b>.</li>').join(""):'<li>All five parts are there. Run it, then refine the answer with a follow-up.</li>';}
+makeTabs("tplTabs",TPL.map(t=>t.n),i=>{const t=TPL[i];$("pWho").value=t.who;$("pCtx").value=t.ctx;$("pTask").value=t.task;$("pFmt").value=t.fmt;$("pLim").value=t.lim;buildP();},0);
+PF.forEach(id=>$(id).addEventListener("input",buildP));
+const DEMO=[
+ {n:"Summarize a paper",f:"Health",p:"I uploaded a research article. Summarize it for a non-specialist reader in a table: research question, design, sample size, setting, main findings, limitations. Add the page number for each item and write 'not stated' if something is missing.",good:["Every row has a page number you can check.","Numbers match the paper exactly.","Limitations come from the paper, not from the model's general knowledge."],f2:"Which of these findings would change if the sample were twice as large? Point to the page that supports your answer."},
+ {n:"Draft survey questions",f:"Social science",p:"Draft 10 Likert-scale items measuring trust in news found on social media among university students in Kuwait. Group them into 3 themes. Use neutral wording and flag any item that could be leading or double-barrelled.",good:["Each item asks one thing only.","No item suggests the right answer.","It tells you to pilot the items, and does not claim the scale is validated."],f2:"Now give me an Arabic version of each item for a bilingual survey, and flag any item whose meaning shifts in translation."},
+ {n:"Explain a statistical test",f:"Education",p:"Explain the chi-square test of independence in plain language for a master's student in education. Use a small example with two variables: gender and whether a student uses AI weekly. Then list the assumptions I must check.",good:["The example uses a small made-up table you can redo by hand.","Assumptions include expected counts of at least 5 in most cells.","It says what the test cannot show, such as cause."],f2:"Show me how to run this test in Excel or SPSS step by step, and how to report it in APA style."},
+ {n:"Translate an abstract",f:"Sharia and law",p:"Translate this English abstract into formal Modern Standard Arabic for legal scholars. Keep the meaning exact. Then give a table of key legal terms with the English term, your Arabic term and one alternative if there is one.",good:["Technical terms are consistent from start to end.","Nothing is added or dropped.","It flags terms where scholars use different words."],f2:"Which three sentences were hardest to translate, and why? Give me two options for each."}];
+let dI=0;
+makeTabs("demoTabs",DEMO.map(d=>d.n),i=>{dI=i;const d=DEMO[i];
+ $("demoView").innerHTML='<p class="note">Example from '+d.f+'</p><p style="margin-top:6px"><b>Prompt</b></p><div class="prompt">'+esc(d.p)+'</div><p style="margin-top:12px"><b>A good answer contains</b></p><ul class="take" style="margin-top:6px">'+d.good.map(g=>'<li>'+g+'</li>').join("")+'</ul><p style="margin-top:12px"><b>Follow-up to refine it</b></p><div class="prompt">'+esc(d.f2)+'</div>';initCopy();},0);
+const RB=[
+ {t:"It cites a study I cannot find",bad:1,why:"The reference is invented. A search in Google Scholar finds nothing.",fix:"List every source you used with full reference and DOI. If you are not certain a source exists, say so instead of giving a reference."},
+ {t:"It overstates certainty (\"clearly\", \"all subjects\")",bad:1,why:"Real findings vary by subject, course and student. One study, real or not, cannot show an effect everywhere.",fix:"Rewrite your answer with the level of certainty the evidence supports, and say where results differ by subject or student group."},
+ {t:"It jumps to a recommendation I did not ask for",bad:1,why:"I asked what research says, not what universities should do.",fix:"Only report what the research found. Leave recommendations out."},
+ {t:"It is written clearly",bad:0,why:"Clear writing is not a problem. It is also not evidence that the content is right.",fix:""},
+ {t:"It ignores my context",bad:1,why:"Nothing addresses university courses in the Gulf or the kind of students I teach.",fix:"Focus on studies of university students, and say whether any were done in the Gulf or the Arab region."}];
+(function(){const box=$("rubric");const bs=RB.map((r,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.textContent=r.t;
+ b.addEventListener("click",()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");show();});box.appendChild(b);return b;});
+ function show(){const on=bs.map(b=>b.getAttribute("aria-pressed")==="true");const found=RB.filter((r,i)=>r.bad&&on[i]).length;const fa=RB.filter((r,i)=>!r.bad&&on[i]).length;
+  $("rOut").textContent=found+" of 4 problems found"+(fa?". One ticked item is not a problem, see below":"")+".";
+  $("rFix").innerHTML=RB.map((r,i)=>on[i]?'<div class="card" style="margin-top:10px"><p><b>'+(r.bad?"Problem":"Not a problem")+':</b> '+r.why+'</p>'+(r.fix?'<p class="note" style="margin-top:6px">Follow-up prompt</p><div class="prompt">'+esc(r.fix)+'</div>':'')+'</div>':'').join("");initCopy();}
+ show();})();
+buildQuiz("quiz",[
+ {q:"Which part is missing from this prompt? \"I am a PhD student in education. Summarize the attached paper in a table with page numbers, and write 'not stated' for anything missing.\"",o:["Who you are","Task","Format","Context: what the summary is for and who will read it","Limits"],a:3,
+  s:["Who you are: \"I am a PhD student in education\" is there.","Task: \"summarize the attached paper\" is there.","Format: \"a table with page numbers\" is there, and limits: \"write 'not stated'\" is there.","Nothing says what the summary is for, such as a literature review chapter, so the model cannot judge what to stress."]},
+ {q:"A chatbot gives a confident, well-written answer with one reference. What is the best next step?",o:["Accept it, because it is well written","Ask the same question again and keep the answer you prefer","Check the reference and the key claims, then ask a follow-up about anything you cannot confirm","Ask it to make the answer longer"],a:2,
+  s:["Good writing says nothing about accuracy.","Asking again only gives you another sample from the same model.","Checking the source and key claims is the only real test, and a follow-up can fix what fails the check."]}
+]);
+initPage();
+
+})();
+(function(){const VID="s4";const ROOT=document.getElementById("v-"+VID);
+
+function $(id){return document.getElementById(VID+"-"+id);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fm(v,d){d=d===undefined?2:d;return (v<0?"−":"")+Math.abs(v).toFixed(d);}
+function initCopy(){ROOT.querySelectorAll(".prompt").forEach(p=>{if(p.querySelector(".copy"))return;const b=document.createElement("button");b.type="button";b.className="copy";b.textContent="Copy";
+  b.addEventListener("click",()=>{const t=p.dataset.text||[...p.childNodes].filter(n=>n!==b).map(n=>n.textContent).join("");
+    const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400);};
+    try{navigator.clipboard.writeText(t.trim()).then(done,()=>{b.textContent="Select and copy";});}catch(e){b.textContent="Select and copy";}});p.appendChild(b);});}
+function setPrompt(el,text){el.dataset.text=text;el.textContent=text;const b=el.querySelector(".copy");if(b)b.remove();initCopy();}
+function initEq(){ROOT.querySelectorAll(".eqbox").forEach(box=>{const items=[...box.querySelectorAll("[data-t]")];
+  function hl(t,on){items.forEach(el=>{if(el.dataset.t===t)el.classList.toggle("hl",on);});}
+  items.forEach(el=>{el.addEventListener("mouseenter",()=>hl(el.dataset.t,true));el.addEventListener("mouseleave",()=>hl(el.dataset.t,false));
+    el.addEventListener("click",()=>{const on=!el.classList.contains("hl");items.forEach(o=>o.classList.remove("hl"));hl(el.dataset.t,on);});});});}
+function makeTabs(id,labels,onPick,init){const box=$(id);box.setAttribute("role","tablist");const bs=labels.map((t,i)=>{const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=t;b.setAttribute("aria-selected",i===init?"true":"false");
+  b.addEventListener("click",()=>{bs.forEach(o=>o.setAttribute("aria-selected",o===b?"true":"false"));onPick(i);});box.appendChild(b);return b;});onPick(init);return bs;}
+function buildQuiz(boxId,QUIZ){const box=$(boxId);const L="ABCDE";
+  QUIZ.forEach((qq,i)=>{const d=document.createElement("div");d.className="qcard";
+    d.innerHTML='<span class="qn">Question '+(i+1)+'</span><p class="qt">'+qq.q+'</p><div class="opts">'+qq.o.map((t,j)=>'<button type="button" class="opt" data-j="'+j+'"><span class="l">'+L[j]+'</span><span>'+t+'</span></button>').join("")+
+      '</div><div class="explain" hidden><p class="ansline">Answer: '+L[qq.a]+'. '+qq.o[qq.a]+'</p><ol>'+qq.s.map(x=>'<li>'+x+'</li>').join("")+'</ol></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{if(d.dataset.done)return;d.dataset.done="1";const j=+b.dataset.j;
+      d.querySelectorAll(".opt").forEach(o=>{const k=+o.dataset.j;if(k===qq.a)o.classList.add("correct");else if(k===j)o.classList.add("incorrect");});
+      d.querySelector(".explain").hidden=false;}));
+    box.appendChild(d);});}
+function sorter(boxId,items,choices){const box=$(boxId);
+  items.forEach(it=>{const d=document.createElement("div");d.className="fc";
+    d.innerHTML='<p class="q">'+it.t+'</p><div class="pick">'+choices.map((c,j)=>'<button type="button" data-j="'+j+'">'+c+'</button>').join("")+'</div><p class="fb" hidden></p>';
+    d.querySelectorAll(".pick button").forEach(b=>b.addEventListener("click",()=>{const j=+b.dataset.j;const ok=j===it.a;d.classList.toggle("right",ok);d.classList.toggle("wrong",!ok);
+      const fb=d.querySelector(".fb");fb.hidden=false;fb.innerHTML=(ok?'<b class="ok">Right.</b> ':'<b class="no">Not quite, it is '+choices[it.a]+'.</b> ')+it.why;}));
+    box.appendChild(d);});}
+function initPage(redraw){initEq();initCopy();redraw=redraw||function(){};
+  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(redraw,120);});
+  const slides=[...ROOT.querySelectorAll(".slide")];let cur=0;
+  function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle("current",k===cur));$("pCount").textContent=(cur+1)+" / "+slides.length;window.scrollTo(0,0);redraw();}
+  function setPresent(on){document.body.classList.toggle("presenting",on);$("presentBtn").textContent=on?"Exit presenting":"Present";if(on)go(cur);else{slides.forEach(s=>s.classList.remove("current"));redraw();}}
+  $("presentBtn").addEventListener("click",()=>setPresent(!document.body.classList.contains("presenting")));
+  $("pPrev").addEventListener("click",()=>go(cur-1));$("pNext").addEventListener("click",()=>go(cur+1));$("pExit").addEventListener("click",()=>setPresent(false));
+  document.addEventListener("keydown",e=>{if(!ROOT.classList.contains("on")||!document.body.classList.contains("presenting"))return;if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+    if(e.key==="ArrowRight"||e.key==="PageDown"){go(cur+1);e.preventDefault();}else if(e.key==="ArrowLeft"||e.key==="PageUp"){go(cur-1);e.preventDefault();}else if(e.key==="Escape")setPresent(false);});
+  ROOT.addEventListener("viewshown",()=>{slides.forEach(s=>s.classList.remove("current"));$("presentBtn").textContent="Present";redraw();});
+  redraw();}
+const SURVEY=`id,college,year,study_hours,sleep_hours,uses_ai,gpa
+1,Science,2,14,7,yes,3.4
+2,Law,3,10,6,no,3.1
+3,Arts,1,8,8,yes,2.9
+4,Science,4,20,6,no,3.7
+5,Business,2,12,7,yes,3.2
+6,Law,1,9,5,no,2.6
+7,Arts,3,15,7,yes,3.5
+8,Business,4,11,6,no,3.0
+9,Science,1,16,8,yes,3.3
+10,Law,2,13,7,yes,3.4
+11,Arts,4,7,6,no,2.7
+12,Business,3,18,7,yes,3.6
+13,Science,3,,7,no,3.2
+14,Law,4,12,6,yes,3.1
+15,Arts,2,10,9,no,3.0
+16,Business,1,6,5,yes,2.5
+17,Science,2,22,7,no,3.8
+18,Law,3,14,8,yes,3.3
+19,Arts,1,90,7,no,2.8
+20,Business,2,13,6,yes,3.2`;
+const ROWS=SURVEY.trim().split("\n").slice(1).map(l=>{const c=l.split(",");return {id:+c[0],college:c[1],year:+c[2],study:c[3]===""?null:+c[3],sleep:+c[4],ai:c[5],gpa:+c[6]};});
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const median=a=>{const b=[...a].sort((x,y)=>x-y);const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;};
+function correl(x,y){const mx=mean(x),my=mean(y);let sxy=0,sxx=0,syy=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2;syy+=(y[i]-my)**2;});return sxy/Math.sqrt(sxx*syy);}
+
+
+const TK=[
+ {n:"Formatting references",f:8,m:20,j:1,r:2},
+ {n:"Weekly literature alert",f:4,m:60,j:1,r:1},
+ {n:"Summarizing papers",f:12,m:30,j:2,r:2},
+ {n:"Extracting data from 30 PDFs",f:1,m:300,j:2,r:2},
+ {n:"Replying to reviewers",f:1,m:180,j:3,r:2},
+ {n:"Grading student essays",f:30,m:15,j:3,r:3},
+ {n:"Transcripts with names",f:2,m:120,j:1,r:3}];
+const LV=["","Low","Medium","High"];
+function setTask(i){const t=TK[i];$("aFreq").value=t.f;$("aMin").value=t.m;$("aJud").value=t.j;$("aRisk").value=t.r;drawA();}
+function drawA(){const f=+$("aFreq").value,m=+$("aMin").value,j=+$("aJud").value,r=+$("aRisk").value;
+ $("aFreqV").textContent=f;$("aMinV").textContent=m;$("aJudV").textContent=LV[j];$("aRiskV").textContent=LV[r];
+ const h=f*m/60;$("aHours").textContent=h.toFixed(1)+" h";let v,why,col;
+ if(r===3){v="Keep it human";col="var(--bad)";why="A slip here could harm someone or break the rules, for example a privacy breach or an unfair grade. AI can at most help you prepare, on approved tools only.";}
+ else if(j===3){v="AI assists, you decide";col="var(--warn)";why="This needs your expert judgment. Let AI draft or organize, and make every decision yourself.";}
+ else if(h>=2){v="Automate, then check";col="var(--good)";why="It takes "+h.toFixed(1)+" hours a month and needs little judgment. Automate it, and spot-check the output every time.";}
+ else{v="Not worth setting up";col="var(--muted)";why="At "+h.toFixed(1)+" hours a month, a one-off chat is enough. Building a workflow would take longer than it saves.";}
+ $("aVerdict").textContent=v;$("aVerdict").style.color=col;$("aWhy").textContent=why;}
+["aFreq","aMin","aJud","aRisk"].forEach(id=>$(id).addEventListener("input",drawA));
+makeTabs("taskTabs",TK.map(t=>t.n),setTask,0);
+const AB=[
+ ["s1","This cross-sectional study examined the association between generative AI use and academic self-efficacy among nursing students in Kuwait."],
+ ["s2","A total of 312 undergraduate nursing students from two colleges completed an online questionnaire in spring 2025,"],
+ ["s3","including the General Self-Efficacy Scale and questions on how often they used AI tools."],
+ ["s4","Students who used AI tools weekly reported higher self-efficacy scores than non-users (mean 31.2 vs 28.9, p = 0.01)."],
+ ["s5","However, frequent users also reported lower confidence in writing without AI."],
+ ["s6","Because data were self-reported and collected at one time point, causal conclusions cannot be drawn."],
+ ["s7","The authors recommend that nursing curricula include guidance on responsible AI use."]];
+$("abs").innerHTML=AB.map(a=>'<span data-s="'+a[0]+'" style="border-radius:3px;transition:background .15s">'+a[1]+'</span>').join(" ")+'<br><span class="note">Invented for this exercise. No such study exists.</span>';
+const XR=[["Aim","Association between AI use and academic self-efficacy","s1"],["Design","Cross-sectional online survey","s1"],["Participants","312 undergraduate nursing students","s2"],["Setting","Two nursing colleges in Kuwait, spring 2025","s2"],["Measures","General Self-Efficacy Scale and frequency of AI use","s3"],["Main finding","Weekly AI users scored higher (31.2 vs 28.9, p = 0.01)","s4"],["Second finding","Frequent users less confident writing without AI","s5"],["Limitation","Self-reported, one time point, no causal claims","s6"],["Recommendation","Teach responsible AI use in nursing curricula","s7"]];
+function hlS(id){$("abs").querySelectorAll("[data-s]").forEach(el=>el.style.background=el.dataset.s===id?"#fff3c4":"");}
+$("xBtn").addEventListener("click",()=>{$("xBody").innerHTML=XR.map(r=>'<tr data-s="'+r[2]+'" style="cursor:pointer"><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td class="note">"'+AB.find(a=>a[0]===r[2])[1]+'"</td></tr>').join("");
+ $("xBody").querySelectorAll("tr").forEach(tr=>tr.addEventListener("click",()=>hlS(tr.dataset.s)));});
+const WF=[
+ {k:"Step 1",n:"Trigger",d:"When it runs. Here: every Monday at 8 AM. In Claude and ChatGPT this is a scheduled task."},
+ {k:"Step 2",n:"Instructions",d:"The prompt that runs each time. Write it like any strong prompt, with all five parts.",p:"Every Monday at 8 AM, search for peer-reviewed articles published in the past week on generative AI in higher education. Give me a table with title, authors, journal, link and a one-sentence summary. Include only articles you found through search, and say if you found none."},
+ {k:"Step 3",n:"Tools",d:"What it may use. Here: web search only. Connectors to Drive or email are optional, and a connector sees whatever your account sees, so add only what the task needs."},
+ {k:"Step 4",n:"Output",d:"Where the result goes. Here: a table in the chat, or a file in your project, ready for Monday morning."},
+ {k:"Step 5",n:"Your check",d:"Open two links each week to confirm the papers exist and the summaries are fair. Add only the papers you have read to Zotero or your reference manager."}];
+(function(){const box=$("wf");const bs=WF.map((w,i)=>{const b=document.createElement("button");b.type="button";b.className="stage";b.innerHTML='<span class="k">'+w.k+'</span><span class="n">'+w.n+'</span>';b.addEventListener("click",()=>pick(i));box.appendChild(b);return b;});
+ function pick(i){bs.forEach((b,k)=>b.setAttribute("aria-selected",k===i?"true":"false"));const w=WF[i];$("wfView").innerHTML='<p>'+w.d+'</p>'+(w.p?'<div class="prompt">'+esc(w.p)+'</div>':'');initCopy();}
+ pick(0);})();
+function drawTime(){const n=+$("tN").value,b=+$("tB").value,a=+$("tA").value,w=+$("tW").value;
+ $("tNV").textContent=n;$("tBV").textContent=b;$("tAV").textContent=a;$("tWV").textContent=w;
+ const h=n*(b-a)*w/60;$("tH").textContent=(h>0?h.toFixed(1):"0")+" h";
+ $("tCalc").textContent=b>a?"You save "+(b-a)+" minutes each time, "+n+" times a week, for "+w+" weeks.":"Doing it with AI and checking takes as long as doing it by hand.";
+ $("tMsg").textContent=a>=b?"With checking included, the AI route is no faster. Keep doing this one by hand, or find a quicker way to check.":(b-a)<5?"The saving per task is small. It is only worth it if setup takes minutes.":"Worth trying. Recheck the estimate after two weeks with your real checking time.";}
+["tN","tB","tA","tW"].forEach(id=>$(id).addEventListener("input",drawTime));
+buildQuiz("quiz",[
+ {q:"When estimating how much time an AI workflow will save, which cost do people most often forget?",o:["The subscription price","The time to check the output","The time to learn prompting","The time to upload files"],a:1,
+  s:["The other options are real but usually small or one-off.","Checking happens every single time, so it adds up.","If checking takes almost as long as doing the task by hand, the automation saves nothing."]},
+ {q:"Which task should stay with a person, with AI used only for preparation if at all?",o:["Formatting a reference list in APA style","A weekly alert of new papers on your topic","Deciding the final grades for student essays","Turning 20 abstracts into a comparison table"],a:2,
+  s:["Options A, B and D are frequent, low in judgment and easy to check.","Grading needs expert judgment and affects students directly, so a mistake causes real harm.","AI might help you draft a rubric, but the grade decision stays yours."]}
+]);
+initPage(()=>{drawA();drawTime();});
+
+})();
+(function(){const VID="s5";const ROOT=document.getElementById("v-"+VID);
+
+function $(id){return document.getElementById(VID+"-"+id);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fm(v,d){d=d===undefined?2:d;return (v<0?"−":"")+Math.abs(v).toFixed(d);}
+function initCopy(){ROOT.querySelectorAll(".prompt").forEach(p=>{if(p.querySelector(".copy"))return;const b=document.createElement("button");b.type="button";b.className="copy";b.textContent="Copy";
+  b.addEventListener("click",()=>{const t=p.dataset.text||[...p.childNodes].filter(n=>n!==b).map(n=>n.textContent).join("");
+    const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400);};
+    try{navigator.clipboard.writeText(t.trim()).then(done,()=>{b.textContent="Select and copy";});}catch(e){b.textContent="Select and copy";}});p.appendChild(b);});}
+function setPrompt(el,text){el.dataset.text=text;el.textContent=text;const b=el.querySelector(".copy");if(b)b.remove();initCopy();}
+function initEq(){ROOT.querySelectorAll(".eqbox").forEach(box=>{const items=[...box.querySelectorAll("[data-t]")];
+  function hl(t,on){items.forEach(el=>{if(el.dataset.t===t)el.classList.toggle("hl",on);});}
+  items.forEach(el=>{el.addEventListener("mouseenter",()=>hl(el.dataset.t,true));el.addEventListener("mouseleave",()=>hl(el.dataset.t,false));
+    el.addEventListener("click",()=>{const on=!el.classList.contains("hl");items.forEach(o=>o.classList.remove("hl"));hl(el.dataset.t,on);});});});}
+function makeTabs(id,labels,onPick,init){const box=$(id);box.setAttribute("role","tablist");const bs=labels.map((t,i)=>{const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=t;b.setAttribute("aria-selected",i===init?"true":"false");
+  b.addEventListener("click",()=>{bs.forEach(o=>o.setAttribute("aria-selected",o===b?"true":"false"));onPick(i);});box.appendChild(b);return b;});onPick(init);return bs;}
+function buildQuiz(boxId,QUIZ){const box=$(boxId);const L="ABCDE";
+  QUIZ.forEach((qq,i)=>{const d=document.createElement("div");d.className="qcard";
+    d.innerHTML='<span class="qn">Question '+(i+1)+'</span><p class="qt">'+qq.q+'</p><div class="opts">'+qq.o.map((t,j)=>'<button type="button" class="opt" data-j="'+j+'"><span class="l">'+L[j]+'</span><span>'+t+'</span></button>').join("")+
+      '</div><div class="explain" hidden><p class="ansline">Answer: '+L[qq.a]+'. '+qq.o[qq.a]+'</p><ol>'+qq.s.map(x=>'<li>'+x+'</li>').join("")+'</ol></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{if(d.dataset.done)return;d.dataset.done="1";const j=+b.dataset.j;
+      d.querySelectorAll(".opt").forEach(o=>{const k=+o.dataset.j;if(k===qq.a)o.classList.add("correct");else if(k===j)o.classList.add("incorrect");});
+      d.querySelector(".explain").hidden=false;}));
+    box.appendChild(d);});}
+function sorter(boxId,items,choices){const box=$(boxId);
+  items.forEach(it=>{const d=document.createElement("div");d.className="fc";
+    d.innerHTML='<p class="q">'+it.t+'</p><div class="pick">'+choices.map((c,j)=>'<button type="button" data-j="'+j+'">'+c+'</button>').join("")+'</div><p class="fb" hidden></p>';
+    d.querySelectorAll(".pick button").forEach(b=>b.addEventListener("click",()=>{const j=+b.dataset.j;const ok=j===it.a;d.classList.toggle("right",ok);d.classList.toggle("wrong",!ok);
+      const fb=d.querySelector(".fb");fb.hidden=false;fb.innerHTML=(ok?'<b class="ok">Right.</b> ':'<b class="no">Not quite, it is '+choices[it.a]+'.</b> ')+it.why;}));
+    box.appendChild(d);});}
+function initPage(redraw){initEq();initCopy();redraw=redraw||function(){};
+  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(redraw,120);});
+  const slides=[...ROOT.querySelectorAll(".slide")];let cur=0;
+  function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle("current",k===cur));$("pCount").textContent=(cur+1)+" / "+slides.length;window.scrollTo(0,0);redraw();}
+  function setPresent(on){document.body.classList.toggle("presenting",on);$("presentBtn").textContent=on?"Exit presenting":"Present";if(on)go(cur);else{slides.forEach(s=>s.classList.remove("current"));redraw();}}
+  $("presentBtn").addEventListener("click",()=>setPresent(!document.body.classList.contains("presenting")));
+  $("pPrev").addEventListener("click",()=>go(cur-1));$("pNext").addEventListener("click",()=>go(cur+1));$("pExit").addEventListener("click",()=>setPresent(false));
+  document.addEventListener("keydown",e=>{if(!ROOT.classList.contains("on")||!document.body.classList.contains("presenting"))return;if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+    if(e.key==="ArrowRight"||e.key==="PageDown"){go(cur+1);e.preventDefault();}else if(e.key==="ArrowLeft"||e.key==="PageUp"){go(cur-1);e.preventDefault();}else if(e.key==="Escape")setPresent(false);});
+  ROOT.addEventListener("viewshown",()=>{slides.forEach(s=>s.classList.remove("current"));$("presentBtn").textContent="Present";redraw();});
+  redraw();}
+const SURVEY=`id,college,year,study_hours,sleep_hours,uses_ai,gpa
+1,Science,2,14,7,yes,3.4
+2,Law,3,10,6,no,3.1
+3,Arts,1,8,8,yes,2.9
+4,Science,4,20,6,no,3.7
+5,Business,2,12,7,yes,3.2
+6,Law,1,9,5,no,2.6
+7,Arts,3,15,7,yes,3.5
+8,Business,4,11,6,no,3.0
+9,Science,1,16,8,yes,3.3
+10,Law,2,13,7,yes,3.4
+11,Arts,4,7,6,no,2.7
+12,Business,3,18,7,yes,3.6
+13,Science,3,,7,no,3.2
+14,Law,4,12,6,yes,3.1
+15,Arts,2,10,9,no,3.0
+16,Business,1,6,5,yes,2.5
+17,Science,2,22,7,no,3.8
+18,Law,3,14,8,yes,3.3
+19,Arts,1,90,7,no,2.8
+20,Business,2,13,6,yes,3.2`;
+const ROWS=SURVEY.trim().split("\n").slice(1).map(l=>{const c=l.split(",");return {id:+c[0],college:c[1],year:+c[2],study:c[3]===""?null:+c[3],sleep:+c[4],ai:c[5],gpa:+c[6]};});
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const median=a=>{const b=[...a].sort((x,y)=>x-y);const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;};
+function correl(x,y){const mx=mean(x),my=mean(y);let sxy=0,sxx=0,syy=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2;syy+=(y[i]-my)**2;});return sxy/Math.sqrt(sxx*syy);}
+
+
+const PR=[
+ {k:"1",n:"Responsible",d:"You stay the author. AI can draft, but you decide, edit and sign. \"The tool said so\" is never a defense."},
+ {k:"2",n:"Verify",d:"Check every reference, number, quote and claim against the original source before you use it."},
+ {k:"3",n:"Disclose",d:"Say which tool you used, for what, and how you checked it, in the place your journal or college asks for."},
+ {k:"4",n:"Protect",d:"Keep identifiable participant data, confidential manuscripts and unpublished inventions out of AI tools."},
+ {k:"5",n:"Follow the rules",d:"Your instructor's rules, Kuwait University's policy and the journal or conference guidelines all apply. When they differ, follow the strictest."}];
+(function(){const box=$("pr");const bs=PR.map((p,i)=>{const b=document.createElement("button");b.type="button";b.className="stage";b.innerHTML='<span class="k">Principle '+p.k+'</span><span class="n">'+p.n+'</span>';b.addEventListener("click",()=>pick(i));box.appendChild(b);return b;});
+ function pick(i){bs.forEach((b,k)=>b.setAttribute("aria-selected",k===i?"true":"false"));$("prView").innerHTML='<p>'+PR[i].d+'</p>';}pick(0);})();
+const VL=["I found the title in Google Scholar or the library database","The authors, year and journal match exactly","The DOI opens the same paper","I read the part that supports my claim","The paper says what the AI said it says","Numbers and quotes match the original word for word"];
+(function(){const box=$("vlist");const bs=VL.map(t=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.textContent=t;b.addEventListener("click",()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");draw();});box.appendChild(b);return b;});
+ function draw(){const n=bs.filter(b=>b.getAttribute("aria-pressed")==="true").length;
+  $("vBar").innerHTML='<div class="bar"><span>Checked</span><span><i style="width:'+(n/VL.length*100).toFixed(0)+'%;background:'+(n===VL.length?"var(--good)":"var(--warn)")+'"></i></span><span class="n">'+n+' / '+VL.length+'</span></div>';
+  $("vOut").textContent=n===VL.length?"Ready to cite.":"Not ready to cite yet. Every box must be ticked for each reference.";}draw();})();
+const USES=["improving the grammar and clarity of my own writing","summarizing background articles","brainstorming research questions","translating my draft between Arabic and English","writing analysis code that I then reran","drafting survey items that I then revised"];
+const CHECKS=["checked every reference against the original source","verified all numbers and quotes","reran the analysis in Excel or SPSS","had a fluent reader check the translation"];
+function chips(id,list,first){const box=$(id);return list.map((t,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",i<first?"true":"false");b.textContent=t;b.addEventListener("click",()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");buildD();});box.appendChild(b);return b;});}
+function andList(a){return a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
+const UB=chips("dUse",USES,2),CB=chips("dCheck",CHECKS,1);
+function buildD(){const u=USES.filter((t,i)=>UB[i].getAttribute("aria-pressed")==="true");const c=CHECKS.filter((t,i)=>CB[i].getAttribute("aria-pressed")==="true");
+ const tool=$("dTool").value;const where=$("dWhere").value;
+ let t="During the preparation of this work, I used "+tool+" for "+(u.length?andList(u):"[what you used it for]")+". ";
+ t+="I reviewed and edited all output"+(c.length?", and I "+andList(c):"")+". I take full responsibility for the content of this work.";
+ if(where==="Acknowledgements")t="I acknowledge the use of "+tool+" for "+(u.length?andList(u):"[what you used it for]")+". I reviewed and edited all output"+(c.length?", and I "+andList(c):"")+", and I take full responsibility for the content.";
+ setPrompt($("dOut"),t);}
+["dTool","dWhere"].forEach(id=>$(id).addEventListener("change",buildD));buildD();
+sorter("up",[
+ {t:"Your own draft paragraph with no participant data",a:0,why:"It is your writing and holds nothing private."},
+ {t:"A published open-access article, to summarize for your own reading",a:0,why:"It is already public. Check the licence before you share any output built from it."},
+ {t:"Anonymous survey data that uses codes, not names",a:0,why:"Fine if your ethics approval and consent forms allow outside tools. Check that no column can identify someone."},
+ {t:"Interview transcripts with participants' names and workplaces",a:1,why:"Remove names, workplaces and any detail that could identify a person, and check your ethics approval first."},
+ {t:"A spreadsheet of student grades with university ID numbers",a:1,why:"Replace the IDs with codes first, and only if your role and the university's rules allow it."},
+ {t:"Patient files with civil ID numbers and diagnoses",a:2,why:"Identifiable health data. It stays inside approved hospital or university systems."},
+ {t:"A manuscript you are reviewing for a journal",a:2,why:"Peer review is confidential. Many publishers forbid uploading manuscripts under review to AI tools."},
+ {t:"Your lab's unpublished invention before a patent is filed",a:2,why:"Sharing it outside could put the patent at risk. Ask your technology transfer office first."}
+],["Safe","Only after changes","Never"]);
+const POL=[
+ {n:"Your instructor or supervisor",d:"Kuwait University's policy puts each instructor's rules first for coursework. Unauthorized use counts the same as getting help from another person. Ask your supervisor what is allowed for your thesis, and get it in writing."},
+ {n:"Kuwait University",d:"The GenAI policy approved by the University Council on 26 November 2024 says, in short: AI may help with research, grammar and clarity, summarizing, brainstorming and understanding concepts, with permission. Submitting AI text as your own, even paraphrased, is not acceptable. In research it is an aid that does not replace your own effort: disclose its use, verify outputs and references, and do not cite it as a source. Check the university's site for the latest version."},
+ {n:"Journals and conferences",d:"COPE says AI tools cannot be authors and that authors must disclose how they used them. Each publisher and conference adds its own rules on where to disclose, whether AI images are allowed, and whether reviewers may use AI. Read the author guidelines of your target journal or conference before you submit, every time."}];
+makeTabs("polTabs",POL.map(p=>p.n),i=>{$("polView").innerHTML='<p>'+POL[i].d+'</p>';},0);
+sorter("cases",[
+ {t:"A student uses ChatGPT to fix the grammar of a thesis chapter they wrote.",a:1,why:"Usually fine if the supervisor allows it, with disclosure where required."},
+ {t:"A researcher uploads interview transcripts with participants' names to Claude to find themes.",a:2,why:"Not as is. Remove identifiers and check the ethics approval first."},
+ {t:"A student pastes AI-suggested references into a paper without checking them.",a:2,why:"Every reference must be verified. Some will be wrong or invented."},
+ {t:"A researcher has AI analyze anonymous survey data, reruns it in SPSS and reports this in the methods.",a:1,why:"A good practice, as long as it is disclosed."}
+],["OK","OK with disclosure","Not OK"]);
+buildQuiz("quiz",[
+ {q:"According to COPE, can ChatGPT be listed as a co-author if it wrote a large part of the paper?",o:["Yes, if it wrote more than half","Yes, with the editor's permission","No, because an AI tool cannot take responsibility for the work","No, unless the journal allows AI images"],a:2,
+  s:["Authorship requires taking responsibility for the work.","COPE states that AI tools cannot meet that requirement, so they cannot be authors.","The right step is to disclose how you used the tool, in the methods or a similar section."]},
+ {q:"Which of these is safest to upload to an AI tool?",o:["A manuscript you are peer reviewing","Interview audio with participants' names","Your own anonymized survey data, with ethics approval that allows it","Patient records with civil ID numbers"],a:2,
+  s:["Manuscripts under review are confidential.","Audio and names identify participants.","Patient records are identifiable health data.","Anonymized data that your approval covers is the only safe option here."]}
+]);
+initPage();
+
+})();
+(function(){const VID="s6";const ROOT=document.getElementById("v-"+VID);
+
+function $(id){return document.getElementById(VID+"-"+id);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fm(v,d){d=d===undefined?2:d;return (v<0?"−":"")+Math.abs(v).toFixed(d);}
+function initCopy(){ROOT.querySelectorAll(".prompt").forEach(p=>{if(p.querySelector(".copy"))return;const b=document.createElement("button");b.type="button";b.className="copy";b.textContent="Copy";
+  b.addEventListener("click",()=>{const t=p.dataset.text||[...p.childNodes].filter(n=>n!==b).map(n=>n.textContent).join("");
+    const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400);};
+    try{navigator.clipboard.writeText(t.trim()).then(done,()=>{b.textContent="Select and copy";});}catch(e){b.textContent="Select and copy";}});p.appendChild(b);});}
+function setPrompt(el,text){el.dataset.text=text;el.textContent=text;const b=el.querySelector(".copy");if(b)b.remove();initCopy();}
+function initEq(){ROOT.querySelectorAll(".eqbox").forEach(box=>{const items=[...box.querySelectorAll("[data-t]")];
+  function hl(t,on){items.forEach(el=>{if(el.dataset.t===t)el.classList.toggle("hl",on);});}
+  items.forEach(el=>{el.addEventListener("mouseenter",()=>hl(el.dataset.t,true));el.addEventListener("mouseleave",()=>hl(el.dataset.t,false));
+    el.addEventListener("click",()=>{const on=!el.classList.contains("hl");items.forEach(o=>o.classList.remove("hl"));hl(el.dataset.t,on);});});});}
+function makeTabs(id,labels,onPick,init){const box=$(id);box.setAttribute("role","tablist");const bs=labels.map((t,i)=>{const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=t;b.setAttribute("aria-selected",i===init?"true":"false");
+  b.addEventListener("click",()=>{bs.forEach(o=>o.setAttribute("aria-selected",o===b?"true":"false"));onPick(i);});box.appendChild(b);return b;});onPick(init);return bs;}
+function buildQuiz(boxId,QUIZ){const box=$(boxId);const L="ABCDE";
+  QUIZ.forEach((qq,i)=>{const d=document.createElement("div");d.className="qcard";
+    d.innerHTML='<span class="qn">Question '+(i+1)+'</span><p class="qt">'+qq.q+'</p><div class="opts">'+qq.o.map((t,j)=>'<button type="button" class="opt" data-j="'+j+'"><span class="l">'+L[j]+'</span><span>'+t+'</span></button>').join("")+
+      '</div><div class="explain" hidden><p class="ansline">Answer: '+L[qq.a]+'. '+qq.o[qq.a]+'</p><ol>'+qq.s.map(x=>'<li>'+x+'</li>').join("")+'</ol></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{if(d.dataset.done)return;d.dataset.done="1";const j=+b.dataset.j;
+      d.querySelectorAll(".opt").forEach(o=>{const k=+o.dataset.j;if(k===qq.a)o.classList.add("correct");else if(k===j)o.classList.add("incorrect");});
+      d.querySelector(".explain").hidden=false;}));
+    box.appendChild(d);});}
+function sorter(boxId,items,choices){const box=$(boxId);
+  items.forEach(it=>{const d=document.createElement("div");d.className="fc";
+    d.innerHTML='<p class="q">'+it.t+'</p><div class="pick">'+choices.map((c,j)=>'<button type="button" data-j="'+j+'">'+c+'</button>').join("")+'</div><p class="fb" hidden></p>';
+    d.querySelectorAll(".pick button").forEach(b=>b.addEventListener("click",()=>{const j=+b.dataset.j;const ok=j===it.a;d.classList.toggle("right",ok);d.classList.toggle("wrong",!ok);
+      const fb=d.querySelector(".fb");fb.hidden=false;fb.innerHTML=(ok?'<b class="ok">Right.</b> ':'<b class="no">Not quite, it is '+choices[it.a]+'.</b> ')+it.why;}));
+    box.appendChild(d);});}
+function initPage(redraw){initEq();initCopy();redraw=redraw||function(){};
+  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(redraw,120);});
+  const slides=[...ROOT.querySelectorAll(".slide")];let cur=0;
+  function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle("current",k===cur));$("pCount").textContent=(cur+1)+" / "+slides.length;window.scrollTo(0,0);redraw();}
+  function setPresent(on){document.body.classList.toggle("presenting",on);$("presentBtn").textContent=on?"Exit presenting":"Present";if(on)go(cur);else{slides.forEach(s=>s.classList.remove("current"));redraw();}}
+  $("presentBtn").addEventListener("click",()=>setPresent(!document.body.classList.contains("presenting")));
+  $("pPrev").addEventListener("click",()=>go(cur-1));$("pNext").addEventListener("click",()=>go(cur+1));$("pExit").addEventListener("click",()=>setPresent(false));
+  document.addEventListener("keydown",e=>{if(!ROOT.classList.contains("on")||!document.body.classList.contains("presenting"))return;if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+    if(e.key==="ArrowRight"||e.key==="PageDown"){go(cur+1);e.preventDefault();}else if(e.key==="ArrowLeft"||e.key==="PageUp"){go(cur-1);e.preventDefault();}else if(e.key==="Escape")setPresent(false);});
+  ROOT.addEventListener("viewshown",()=>{slides.forEach(s=>s.classList.remove("current"));$("presentBtn").textContent="Present";redraw();});
+  redraw();}
+const SURVEY=`id,college,year,study_hours,sleep_hours,uses_ai,gpa
+1,Science,2,14,7,yes,3.4
+2,Law,3,10,6,no,3.1
+3,Arts,1,8,8,yes,2.9
+4,Science,4,20,6,no,3.7
+5,Business,2,12,7,yes,3.2
+6,Law,1,9,5,no,2.6
+7,Arts,3,15,7,yes,3.5
+8,Business,4,11,6,no,3.0
+9,Science,1,16,8,yes,3.3
+10,Law,2,13,7,yes,3.4
+11,Arts,4,7,6,no,2.7
+12,Business,3,18,7,yes,3.6
+13,Science,3,,7,no,3.2
+14,Law,4,12,6,yes,3.1
+15,Arts,2,10,9,no,3.0
+16,Business,1,6,5,yes,2.5
+17,Science,2,22,7,no,3.8
+18,Law,3,14,8,yes,3.3
+19,Arts,1,90,7,no,2.8
+20,Business,2,13,6,yes,3.2`;
+const ROWS=SURVEY.trim().split("\n").slice(1).map(l=>{const c=l.split(",");return {id:+c[0],college:c[1],year:+c[2],study:c[3]===""?null:+c[3],sleep:+c[4],ai:c[5],gpa:+c[6]};});
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const median=a=>{const b=[...a].sort((x,y)=>x-y);const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;};
+function correl(x,y){const mx=mean(x),my=mean(y);let sxy=0,sxx=0,syy=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2;syy+=(y[i]-my)**2;});return sxy/Math.sqrt(sxx*syy);}
+
+
+$("svTbl").innerHTML='<thead><tr><th>id</th><th>college</th><th class="num">year</th><th class="num">study_hours</th><th class="num">sleep_hours</th><th>uses_ai</th><th class="num">gpa</th></tr></thead><tbody>'+ROWS.map(r=>'<tr><td>'+r.id+'</td><td>'+r.college+'</td><td class="num">'+r.year+'</td><td class="num">'+(r.study===null?"":r.study)+'</td><td class="num">'+r.sleep+'</td><td>'+r.ai+'</td><td class="num">'+r.gpa.toFixed(1)+'</td></tr>').join("")+'</tbody>';
+const st=ROWS.filter(r=>r.study!==null);
+const FX=[
+ {n:"AVERAGE",f:'=AVERAGE(D2:D21)',parts:[["AVERAGE","Adds the numbers and divides by how many there are."],["D2:D21","The study hours column, rows 2 to 21. Empty cells are skipped, so it counts 19 students."]],v:()=>mean(st.map(r=>r.study)).toFixed(1)+" h",m:"Student 19's 90 hours pulls this up. Compare with MEDIAN."},
+ {n:"MEDIAN",f:'=MEDIAN(D2:D21)',parts:[["MEDIAN","Sorts the numbers and takes the middle one, or the average of the two middle ones."],["D2:D21","The study hours column. The empty cell is skipped."]],v:()=>median(st.map(r=>r.study)).toFixed(1)+" h",m:"Barely affected by the outlier, which is why it differs from the mean."},
+ {n:"AVERAGEIF",f:'=AVERAGEIF(F2:F21,"yes",G2:G21)',parts:[["AVERAGEIF","Averages only the rows that meet a condition."],["F2:F21","The range to test: the uses AI column."],['"yes"',"The condition: keep only rows where column F says yes."],["G2:G21","The range to average: GPA."]],v:()=>mean(ROWS.filter(r=>r.ai==="yes").map(r=>r.gpa)).toFixed(2),m:()=>"Mean GPA of the 11 AI users. Change \"yes\" to \"no\" and you get "+mean(ROWS.filter(r=>r.ai==="no").map(r=>r.gpa)).toFixed(2)+" for the 9 non-users. A small gap like this needs a statistical test before you claim a difference."},
+ {n:"COUNTBLANK",f:'=COUNTBLANK(D2:D21)',parts:[["COUNTBLANK","Counts empty cells."],["D2:D21","The study hours column."]],v:()=>String(ROWS.filter(r=>r.study===null).length),m:"Student 13 left study hours empty. Always count missing values before analyzing."},
+ {n:"CORREL",f:'=CORREL(D2:D21,G2:G21)',parts:[["CORREL","The correlation: a number between −1 and 1 that shows how strongly two columns move together."],["D2:D21","x: study hours."],["G2:G21","y: GPA. Rows where either cell is empty are left out, so student 13 drops out."]],v:()=>correl(st.map(r=>r.study),st.map(r=>r.gpa)).toFixed(2),m:()=>{const s2=st.filter(r=>r.id!==19);return "With student 19, r is close to 0, so there seems to be no link. Remove that row and r becomes "+correl(s2.map(r=>r.study),s2.map(r=>r.gpa)).toFixed(2)+". One typo hid a strong pattern, and even a strong r does not show that studying causes the GPA.";}}];
+makeTabs("fTabs",FX.map(f=>f.n),i=>{const f=FX[i];$("fFormula").textContent=f.f;
+ $("fParts").innerHTML=f.parts.map((p,k)=>'<div class="lrow t'+(k+1)+'"><span class="sym">'+esc(p[0])+'</span><span>'+p[1]+'</span></div>').join("");
+ $("fVal").textContent=f.v();$("fMsg").textContent=typeof f.m==="function"?f.m():f.m;},0);
+const AUD={"Conference session":"researchers in your field who know the basics","Thesis defense":"an examining committee that will test your methods","Class lecture":"students meeting the topic for the first time","Policy makers":"decision makers who want the implications, not the statistics"};
+function buildS(){const m=+$("sMin").value;$("sMinV").textContent=m;const topic=$("sTopic").value.trim()||"[your topic]";const aud=$("sAud").value;
+ const n=Math.max(5,Math.round(m*0.9));const core=Math.max(1,n-4);
+ const items=["Title and one-sentence message","The problem and why it matters"];
+ if(aud==="Policy makers"){items.push("What we found, in one chart");for(let k=1;k<core;k++)items.push("Implication "+k+" and what to do about it");}
+ else{items.push("Method in one slide");for(let k=1;k<core;k++)items.push("Result "+k+": one chart, one message");}
+ items.push(aud==="Thesis defense"?"Limitations and future work":"Limitations");items.push("Take-home message and questions");
+ $("sOut").innerHTML=items.map(t=>'<li>'+t+'</li>').join("");
+ setPrompt($("sPrompt"),"Create a "+items.length+"-slide outline for a "+m+"-minute talk on \""+topic+"\" for "+AUD[aud]+". For each slide give a headline that states the point, at most 3 bullets, and a suggested chart. Use only the results I paste below and do not invent any numbers. Then create the PowerPoint file.\n\nMy results: [paste]");}
+["sTopic","sMin"].forEach(id=>$(id).addEventListener("input",buildS));$("sAud").addEventListener("change",buildS);buildS();
+const DOC=[
+ {n:"Restructure a chapter",p:"Here is my literature review chapter. Suggest a clearer structure as a list of headings, with one sentence on what each section should argue. Do not rewrite my text.",t:"Keeps the writing yours while you fix the logic."},
+ {n:"Edit with tracked reasons",p:"Edit this section for clarity and grammar. Keep my voice and meaning, and add no new facts, numbers or citations. Show the edited text, then a table of each change and why you made it.",t:"Accept or reject each change, the way you would with tracked changes in Word."},
+ {n:"Respond to reviewers",p:"Here are the reviewer comments and my manuscript. Draft a polite response letter. For each comment, write my response and say where in the manuscript the change is. Mark with [CHECK] any point where you guessed what I changed.",t:"Every response must match a change you really made."},
+ {n:"Format references",p:"Format these references in APA 7th edition. Change only the formatting. If any detail is missing or looks wrong, flag it instead of filling it in.",t:"Formatting is a good task for AI, but it can quietly fix a wrong year. Compare the output with your reference manager."}];
+makeTabs("dTabs",DOC.map(d=>d.n),i=>{const d=DOC[i];$("dView").innerHTML='<div class="prompt">'+esc(d.p)+'</div><p class="note" style="margin-top:10px">'+d.t+'</p>';initCopy();},0);
+sorter("conn",[
+ {t:"Search my Google Drive for my ethics approval letter and tell me its expiry date",a:0,why:"It only searches and reads."},
+ {t:"Email every participant a reminder to finish the survey",a:1,why:"It sends messages in your name. Approve each send, and check the recipient list first."},
+ {t:"Summarize the comments my supervisor left on my thesis draft",a:0,why:"It only reads, though it reads everything in that document."},
+ {t:"Move all my PDFs into a new folder and rename them",a:1,why:"It changes your files. Ask for the plan first, then approve it."}
+],["Only reads","Sends or changes"]);
+const PP=[
+ {k:"Step 1",n:"Data",tool:"Excel or Google Sheets, then upload to Claude or ChatGPT",p:"Here is my anonymized survey file. Describe each column, list missing values and outliers, and ask me how to handle each one before you continue.",c:"Decide yourself what to do with student 13 and student 19, and write the decision down."},
+ {k:"Step 2",n:"Analysis",tool:"Claude file creation and code execution, or ChatGPT data analysis",p:"Compare mean GPA between students who use AI and those who do not, with a suitable test. Report the test, the result and the effect size, and explain each in plain words. Give me the steps to repeat it in Excel or SPSS.",c:"Rerun one number yourself. On this data the gap is 3.22 against 3.10, and it is not statistically significant."},
+ {k:"Step 3",n:"Report",tool:"Word or Google Docs",p:"Using only the results above, draft a 200-word results paragraph in APA style. Do not add any number that is not in the results.",c:"Compare every number in the paragraph with your analysis output."},
+ {k:"Step 4",n:"Presentation",tool:"PowerPoint or Google Slides",p:"Turn this results paragraph into 5 slides, each with a headline that states the point and one chart. Then create the PowerPoint file.",c:"Check each chart's axes and numbers, and add your AI disclosure on the final slide."}];
+(function(){const box=$("pipe");const bs=PP.map((p,i)=>{const b=document.createElement("button");b.type="button";b.className="stage";b.innerHTML='<span class="k">'+p.k+'</span><span class="n">'+p.n+'</span>';b.addEventListener("click",()=>pick(i));box.appendChild(b);return b;});
+ function pick(i){bs.forEach((b,k)=>b.setAttribute("aria-selected",k===i?"true":"false"));const p=PP[i];$("pipeView").innerHTML='<p><b>Tool:</b> '+p.tool+'</p><div class="prompt">'+esc(p.p)+'</div><div class="watch"><b>Your check:</b> '+p.c+'</div>';initCopy();}pick(0);})();
+buildQuiz("quiz",[
+ {q:"What does =AVERAGEIF(F2:F21,\"no\",G2:G21) calculate on the practice survey?",o:["The number of students who do not use AI","The mean GPA of students who do not use AI","The mean study hours of students who do not use AI","The mean GPA of all students"],a:1,
+  s:["F2:F21 is the range tested, the uses AI column.","\"no\" keeps only rows where that column says no.","G2:G21 is the range averaged, GPA. So the result is the mean GPA of non-users."]},
+ {q:"Study hours and GPA have r = 0.94 once the typo is removed. What can you conclude?",o:["Studying more causes a higher GPA","There is a strong positive association in this sample","There is no link","The data must be wrong"],a:1,
+  s:["r near 1 means a strong positive straight-line association.","Correlation does not show cause. Stronger students might simply study more, or a third factor might drive both.","It also only describes these 19 made-up students, not all students."]}
+]);
+initPage();
+
+})();
+(function(){const VID="handout";const ROOT=document.getElementById("v-"+VID);
+
+function $(id){return document.getElementById(VID+"-"+id);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fm(v,d){d=d===undefined?2:d;return (v<0?"−":"")+Math.abs(v).toFixed(d);}
+function initCopy(){ROOT.querySelectorAll(".prompt").forEach(p=>{if(p.querySelector(".copy"))return;const b=document.createElement("button");b.type="button";b.className="copy";b.textContent="Copy";
+  b.addEventListener("click",()=>{const t=p.dataset.text||[...p.childNodes].filter(n=>n!==b).map(n=>n.textContent).join("");
+    const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400);};
+    try{navigator.clipboard.writeText(t.trim()).then(done,()=>{b.textContent="Select and copy";});}catch(e){b.textContent="Select and copy";}});p.appendChild(b);});}
+function setPrompt(el,text){el.dataset.text=text;el.textContent=text;const b=el.querySelector(".copy");if(b)b.remove();initCopy();}
+function initEq(){ROOT.querySelectorAll(".eqbox").forEach(box=>{const items=[...box.querySelectorAll("[data-t]")];
+  function hl(t,on){items.forEach(el=>{if(el.dataset.t===t)el.classList.toggle("hl",on);});}
+  items.forEach(el=>{el.addEventListener("mouseenter",()=>hl(el.dataset.t,true));el.addEventListener("mouseleave",()=>hl(el.dataset.t,false));
+    el.addEventListener("click",()=>{const on=!el.classList.contains("hl");items.forEach(o=>o.classList.remove("hl"));hl(el.dataset.t,on);});});});}
+function makeTabs(id,labels,onPick,init){const box=$(id);box.setAttribute("role","tablist");const bs=labels.map((t,i)=>{const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=t;b.setAttribute("aria-selected",i===init?"true":"false");
+  b.addEventListener("click",()=>{bs.forEach(o=>o.setAttribute("aria-selected",o===b?"true":"false"));onPick(i);});box.appendChild(b);return b;});onPick(init);return bs;}
+function buildQuiz(boxId,QUIZ){const box=$(boxId);const L="ABCDE";
+  QUIZ.forEach((qq,i)=>{const d=document.createElement("div");d.className="qcard";
+    d.innerHTML='<span class="qn">Question '+(i+1)+'</span><p class="qt">'+qq.q+'</p><div class="opts">'+qq.o.map((t,j)=>'<button type="button" class="opt" data-j="'+j+'"><span class="l">'+L[j]+'</span><span>'+t+'</span></button>').join("")+
+      '</div><div class="explain" hidden><p class="ansline">Answer: '+L[qq.a]+'. '+qq.o[qq.a]+'</p><ol>'+qq.s.map(x=>'<li>'+x+'</li>').join("")+'</ol></div>';
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{if(d.dataset.done)return;d.dataset.done="1";const j=+b.dataset.j;
+      d.querySelectorAll(".opt").forEach(o=>{const k=+o.dataset.j;if(k===qq.a)o.classList.add("correct");else if(k===j)o.classList.add("incorrect");});
+      d.querySelector(".explain").hidden=false;}));
+    box.appendChild(d);});}
+function sorter(boxId,items,choices){const box=$(boxId);
+  items.forEach(it=>{const d=document.createElement("div");d.className="fc";
+    d.innerHTML='<p class="q">'+it.t+'</p><div class="pick">'+choices.map((c,j)=>'<button type="button" data-j="'+j+'">'+c+'</button>').join("")+'</div><p class="fb" hidden></p>';
+    d.querySelectorAll(".pick button").forEach(b=>b.addEventListener("click",()=>{const j=+b.dataset.j;const ok=j===it.a;d.classList.toggle("right",ok);d.classList.toggle("wrong",!ok);
+      const fb=d.querySelector(".fb");fb.hidden=false;fb.innerHTML=(ok?'<b class="ok">Right.</b> ':'<b class="no">Not quite, it is '+choices[it.a]+'.</b> ')+it.why;}));
+    box.appendChild(d);});}
+function initPage(redraw){initEq();initCopy();redraw=redraw||function(){};
+  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(redraw,120);});
+  const slides=[...ROOT.querySelectorAll(".slide")];let cur=0;
+  function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle("current",k===cur));$("pCount").textContent=(cur+1)+" / "+slides.length;window.scrollTo(0,0);redraw();}
+  function setPresent(on){document.body.classList.toggle("presenting",on);$("presentBtn").textContent=on?"Exit presenting":"Present";if(on)go(cur);else{slides.forEach(s=>s.classList.remove("current"));redraw();}}
+  $("presentBtn").addEventListener("click",()=>setPresent(!document.body.classList.contains("presenting")));
+  $("pPrev").addEventListener("click",()=>go(cur-1));$("pNext").addEventListener("click",()=>go(cur+1));$("pExit").addEventListener("click",()=>setPresent(false));
+  document.addEventListener("keydown",e=>{if(!ROOT.classList.contains("on")||!document.body.classList.contains("presenting"))return;if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+    if(e.key==="ArrowRight"||e.key==="PageDown"){go(cur+1);e.preventDefault();}else if(e.key==="ArrowLeft"||e.key==="PageUp"){go(cur-1);e.preventDefault();}else if(e.key==="Escape")setPresent(false);});
+  ROOT.addEventListener("viewshown",()=>{slides.forEach(s=>s.classList.remove("current"));$("presentBtn").textContent="Present";redraw();});
+  redraw();}
+const SURVEY=`id,college,year,study_hours,sleep_hours,uses_ai,gpa
+1,Science,2,14,7,yes,3.4
+2,Law,3,10,6,no,3.1
+3,Arts,1,8,8,yes,2.9
+4,Science,4,20,6,no,3.7
+5,Business,2,12,7,yes,3.2
+6,Law,1,9,5,no,2.6
+7,Arts,3,15,7,yes,3.5
+8,Business,4,11,6,no,3.0
+9,Science,1,16,8,yes,3.3
+10,Law,2,13,7,yes,3.4
+11,Arts,4,7,6,no,2.7
+12,Business,3,18,7,yes,3.6
+13,Science,3,,7,no,3.2
+14,Law,4,12,6,yes,3.1
+15,Arts,2,10,9,no,3.0
+16,Business,1,6,5,yes,2.5
+17,Science,2,22,7,no,3.8
+18,Law,3,14,8,yes,3.3
+19,Arts,1,90,7,no,2.8
+20,Business,2,13,6,yes,3.2`;
+const ROWS=SURVEY.trim().split("\n").slice(1).map(l=>{const c=l.split(",");return {id:+c[0],college:c[1],year:+c[2],study:c[3]===""?null:+c[3],sleep:+c[4],ai:c[5],gpa:+c[6]};});
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const median=a=>{const b=[...a].sort((x,y)=>x-y);const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;};
+function correl(x,y){const mx=mean(x),my=mean(y);let sxy=0,sxx=0,syy=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2;syy+=(y[i]-my)**2;});return sxy/Math.sqrt(sxx*syy);}
+
+initPage();
+})();
+
+(function(){const views=[...document.querySelectorAll(".view")];const links=[...document.querySelectorAll(".sitenav a")];
+ function show(){const h=(location.hash||"").slice(1);let v=views.find(x=>x.dataset.hash===h)||views[0];
+  document.body.classList.remove("presenting");
+  views.forEach(x=>x.classList.toggle("on",x===v));
+  links.forEach(a=>{if(a.getAttribute("href")==="#"+v.dataset.hash)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  document.title=v.dataset.title;window.scrollTo(0,0);v.dispatchEvent(new Event("viewshown"));}
+ window.addEventListener("hashchange",show);show();
+})();
+
+</script>
+</body></html>
